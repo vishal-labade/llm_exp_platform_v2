@@ -1,0 +1,24 @@
+tasks:
+  - id: sql_generation
+    type: single_turn
+    prompt_template: "Write SQL to compute daily revenue by country."
+    difficulty: 0.40
+    format_sensitive: false
+
+  - id: python_debugging
+    type: multi_turn
+    prompt_template: "Help debug a pandas KeyError in a groupby pipeline."
+    difficulty: 0.65
+    format_sensitive: false
+
+  - id: json_schema_task
+    type: format_sensitive
+    prompt_template: "Return valid JSON with fields: name, age, city."
+    difficulty: 0.50
+    format_sensitive: true
+
+  - id: product_tradeoff
+    type: multi_turn
+    prompt_template: "Compare two product launch strategies and explain tradeoffs."
+    difficulty: 0.55
+    format_sensitive: false

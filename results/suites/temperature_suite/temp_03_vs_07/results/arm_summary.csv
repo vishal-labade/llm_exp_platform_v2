@@ -1,0 +1,3 @@
+arm,n_conversations,mean_rqi,mean_rqi_cuped,resolution_rate,abandon_rate,retry_rate,avg_turns,avg_latency_ms,avg_answer_score,avg_tokens_out,format_error_rate
+control,96,0.1281,0.1419,0.7188,0.2812,0.2188,1.6875,11026.258,0.4928,394.0729,0.2083
+treatment,104,0.1019,0.0892,0.6827,0.3173,0.1827,1.6442,10682.8405,0.4793,381.8264,0.1442

@@ -1,0 +1,223 @@
+1. Project Goal
+
+This repo will implement:
+
+LLM Experimentation Platform
+
+Capabilities:
+
+• simulate thousands of conversations
+• randomly assign control vs treatment models
+• generate behavioral signals (retry, abandon, follow-ups)
+• compute Response Quality Index (RQI)
+• estimate ATE + CI + CUPED variance reduction
+
+This mirrors how real product experimentation systems work.
+
+2. High-Level Architecture
+User Simulator
+      │
+Task Generator
+      │
+Experiment Router
+      │
+Control Model     Treatment Model
+      │
+Conversation Logs (JSONL)
+      │
+Metrics Engine
+      │
+Causal Estimation
+
+Outputs:
+
+metrics_run.csv
+conversation_logs.jsonl
+experiment_summary.json
+
+
+
+7. Conversation Log Schema (JSONL)
+
+This is the core artifact of the system.
+
+Each line:
+
+{
+ "conversation_id": "conv_00421",
+ "user_id": "user_21",
+ "persona": "impatient_user",
+ "task_id": "sql_generation",
+ "turn": 1,
+ "arm": "treatment",
+ "model": "qwen2.5-20b",
+ "user_message": "Write SQL to compute revenue by country",
+ "assistant_response": "...",
+ "response_tokens": 110,
+ "latency_ms": 1420,
+ "followup": true,
+ "retry": false,
+ "abandon": false
+}
+
+This mirrors production telemetry logs.
+
+8. Behavioral Signals
+
+Signals derived from conversations.
+
+Example features:
+
+retry
+followup
+abandon
+turn_count
+format_error
+resolution
+
+Compute per conversation.
+
+9. Response Quality Index (RQI)
+
+Your primary metric.
+
+Example formula:
+
+RQI =
++1.0 * resolution
+-0.5 * retry
+-1.0 * abandon
+-0.2 * extra_turns
+-0.3 * format_error
+
+Produces continuous outcome variable.
+
+10. CUPED Variance Reduction
+
+Use pre-experiment metrics.
+
+Example baseline features:
+
+user_baseline_retry_rate
+user_baseline_abandon_rate
+
+Adjusted outcome:
+
+Y_adj = Y - θ (X - mean(X))
+
+Where
+
+X = baseline engagement
+
+This reduces variance.
+
+11. A/B Estimation
+
+Compute:
+
+ATE = mean(RQI_treatment) - mean(RQI_control)
+
+Confidence intervals via bootstrap.
+
+Example output:
+
+ATE: +3.2%
+
+95% CI: [1.1%, 5.6%]
+
+p-value: 0.008
+12. Example Output Table
+
+results/metrics_run.csv
+
+experiment_id,control_mean,treatment_mean,ate,ci_low,ci_high
+
+exp_001,0.62,0.66,0.04,0.01,0.07
+13. Reproducibility
+
+Include:
+
+seed
+config hash
+model version
+persona distribution
+task distribution
+
+Stored in:
+
+experiment_metadata.json
+14. How This Fits With Your AI Evals Repo
+
+Your evaluation stack becomes:
+
+AI Evals v1
+↓
+deterministic scoring
+
+AI Evals v2
+↓
+behavioral reliability
+
+LLM Experimentation Platform
+↓
+product impact estimation
+
+This tells a very coherent story.
+
+15. MVP Implementation Order
+
+Build in this order.
+
+Step 1
+
+task generator
+
+Step 2
+
+persona sampler
+
+Step 3
+
+conversation engine
+
+Step 4
+
+experiment router
+
+Step 5
+
+JSONL logging
+
+Step 6
+
+RQI metrics
+
+Step 7
+
+ATE + CI
+
+Step 8
+
+CUPED
+
+
+
+Good. Below is a cross-checked MVP that follows the exact build order we agreed on:
+
+task generator
+
+persona sampler
+
+conversation engine
+
+experiment router
+
+JSONL logging
+
+RQI metrics
+
+ATE + bootstrap CI
+
+CUPED
+
+This version is intentionally simple, reproducible, and runnable. It uses a simulated assistant quality model so you can stand up the experimentation system first, then later swap in real model calls.

@@ -1,0 +1,24 @@
+personas:
+  impatient_user:
+    weight: 0.30
+    patience: 0.30
+    retry_rate: 0.45
+    clarify_rate: 0.40
+    abandon_if_bad_response: 0.70
+    verbosity: 0.30
+
+  curious_user:
+    weight: 0.40
+    patience: 0.80
+    retry_rate: 0.20
+    clarify_rate: 0.65
+    abandon_if_bad_response: 0.20
+    verbosity: 0.70
+
+  expert_user:
+    weight: 0.30
+    patience: 0.65
+    retry_rate: 0.35
+    clarify_rate: 0.50
+    abandon_if_bad_response: 0.30
+    verbosity: 0.50

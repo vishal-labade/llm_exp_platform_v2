@@ -1,0 +1,94 @@
+llm_experimentation_platform/
+
+config/
+    experiment.yaml
+    personas.yaml
+    tasks.yaml
+    models.yaml
+
+data/
+    tasks/
+    seeds/
+
+logs/
+    conversations/
+
+results/
+    metrics_turn.csv
+    metrics_run.csv
+
+src/
+
+    simulator/
+        user_agent.py
+        persona_sampler.py
+        task_generator.py
+        conversation_engine.py
+
+    experiment/
+        router.py
+        assignment.py
+
+    metrics/
+        rqi.py
+        signals.py
+
+    causal/
+        ate.py
+        cuped.py
+        bootstrap_ci.py
+
+    utils/
+        logging_jsonl.py
+        config_loader.py
+        seeds.py
+
+scripts/
+
+    run_experiment.py
+    compute_metrics.py
+    analyze_results.py
+
+notebooks/
+
+    experiment_analysis.ipynb
+
+README.md
+DATA_CONTRACT.md
+RUNBOOK.md
+
+
+
+Version 2:
+
+llm_experimentation_platform/
+├── config/
+│   ├── experiment.yaml
+│   ├── personas.yaml
+│   └── tasks.yaml
+├── logs/
+│   └── conversations/
+├── results/
+├── src/
+│   ├── causal/
+│   │   ├── ate.py
+│   │   ├── bootstrap_ci.py
+│   │   └── cuped.py
+│   ├── experiment/
+│   │   ├── assignment.py
+│   │   └── router.py
+│   ├── metrics/
+│   │   ├── rqi.py
+│   │   └── signals.py
+│   ├── simulator/
+│   │   ├── conversation_engine.py
+│   │   ├── persona_sampler.py
+│   │   ├── task_generator.py
+│   │   └── user_agent.py
+│   └── utils/
+│       ├── config_loader.py
+│       ├── logging_jsonl.py
+│       └── seeds.py
+└── scripts/
+    ├── compute_metrics.py
+    └── run_experiment.py

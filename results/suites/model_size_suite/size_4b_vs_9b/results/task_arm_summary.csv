@@ -1,0 +1,9 @@
+task_id,arm,n_conversations,mean_rqi,mean_rqi_cuped,resolution_rate,abandon_rate,retry_rate,avg_turns,avg_latency_ms,avg_answer_score,avg_tokens_out,format_error_rate
+json_schema_task,control,20,-1.855,-1.8784,0.05,0.95,0.45,3.15,5763.474,0.023,444.7585,1.0
+json_schema_task,treatment,21,-0.4714,-0.4683,0.619,0.381,0.4762,2.0,7124.7281,0.3926,382.6786,0.9048
+product_tradeoff,control,19,-0.4263,-0.4172,0.4737,0.5263,0.3684,1.9474,5873.9842,0.1609,450.0,0.0
+product_tradeoff,treatment,31,-0.2613,-0.2561,0.5161,0.4839,0.2258,1.9032,8224.5345,0.256,443.629,0.0
+python_debugging,control,26,0.2115,0.2185,0.6923,0.3077,0.1154,1.5769,5594.7185,0.2913,432.0923,0.0
+python_debugging,treatment,23,0.9174,0.89,1.0,0.0,0.0435,1.3043,7251.767,0.8797,382.3043,0.0
+sql_generation,control,31,0.071,0.0754,0.7097,0.2903,0.2581,2.0968,5820.5742,0.1738,450.0,0.0
+sql_generation,treatment,29,0.5172,0.5304,0.8966,0.1034,0.2759,1.6897,6469.7079,0.5369,346.7759,0.0

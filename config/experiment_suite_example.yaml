@@ -1,0 +1,14 @@
+suite_name: prompt_strategy_suite
+
+base_experiment_config: config/experiment.yaml
+
+grid:
+  prompt_strategy:
+    - generic
+    - concise
+    - task_aware
+
+  temperature:
+    - 0.2
+    - 0.5
+    - 0.7

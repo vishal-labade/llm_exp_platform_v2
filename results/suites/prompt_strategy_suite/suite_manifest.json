@@ -1,0 +1,8 @@
+{
+  "suite_name": "prompt_strategy_suite",
+  "started_at": "2026-03-07T00:12:24.093328Z",
+  "base_experiment_config": "/home/vishal/codebase/projects/llm_exp_platform_v2/config/experiment.yaml",
+  "personas_config": "/home/vishal/codebase/projects/llm_exp_platform_v2/config/personas.yaml",
+  "tasks_config": "/home/vishal/codebase/projects/llm_exp_platform_v2/config/tasks.yaml",
+  "n_experiments": 3
+}

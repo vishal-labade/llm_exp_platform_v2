@@ -1,0 +1,7 @@
+persona,arm,n_conversations,mean_rqi,mean_rqi_cuped,resolution_rate,abandon_rate,retry_rate,avg_turns,avg_latency_ms,avg_answer_score,avg_tokens_out,format_error_rate
+curious_user,control,35,0.6629,0.6624,0.9429,0.0571,0.1714,1.6857,10972.5734,0.7014,390.6571,0.0
+curious_user,treatment,33,0.2394,0.2413,0.7879,0.2121,0.2424,1.8485,11545.9345,0.3941,412.6288,0.1515
+expert_user,control,27,-0.137,-0.1377,0.5185,0.4815,0.1852,1.4074,10835.1744,0.6123,385.5556,0.0
+expert_user,treatment,37,0.0243,0.0225,0.6486,0.3514,0.1892,1.5676,11677.0646,0.4625,416.2119,0.2162
+impatient_user,control,34,-0.1529,-0.1523,0.5,0.5,0.1471,1.3529,10459.1432,0.629,373.7744,0.0294
+impatient_user,treatment,34,-0.4941,-0.4936,0.4118,0.5882,0.2941,1.5,11940.5838,0.3517,426.0638,0.2353

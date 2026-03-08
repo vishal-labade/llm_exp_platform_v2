@@ -1,0 +1,46 @@
+experiment_name: llm_response_quality_phase2
+seed: 42
+
+simulation:
+  num_users: 50
+  conversations_per_user: 4
+  max_turns: 6
+
+models:
+  control:
+    adapter: ollama
+    name: control_qwen_9b
+    model_name: qwen3.5:9b
+    system_prompt: "Answer concisely. Use bullet points when possible. Limit answers to under 120 words unless code is required." 
+    temperature: 0.2
+    top_p: 0.9
+    max_tokens: 350
+    timeout_s: 120
+    latency_mean_ms: 900
+    latency_std_ms: 120
+    quality_bias: 0.00
+
+  treatment:
+    adapter: ollama
+    name: treatment_qwen_9b
+    model_name: qwen3.5:9b
+    system_prompt: "You are a helpful assistant."
+    temperature: 0.2
+    top_p: 0.9
+    max_tokens: 350
+    timeout_s: 120
+    latency_mean_ms: 980
+    latency_std_ms: 140
+    quality_bias: 0.20
+
+metrics:
+  primary: rqi
+  secondary:
+    - resolution_rate
+    - abandon_rate
+    - retry_rate
+    - avg_turns
+
+output:
+  log_dir: logs/conversations
+  results_dir: results

@@ -1,0 +1,54 @@
+suite_name: model_size_suite
+
+base_experiment_config: config/experiment.yaml
+personas_config: config/personas.yaml
+tasks_config: config/tasks.yaml
+
+analysis:
+  sample_per_arm: 10
+
+output:
+  suite_root_dir: results/suites
+
+experiments:
+  - experiment_id: size_2b_vs_4b
+    overrides:
+      models.control.name: control_qwen_2b
+      models.control.model_name: qwen3.5:2b
+      models.control.system_prompt: "You are a helpful assistant. Be concise by default. If the user asks for JSON, return only valid JSON. If the user asks for SQL or code, provide the SQL/code first, then a short explanation only if useful. Use bullet points only for comparisons or tradeoffs."
+      models.control.temperature: 0.2
+      models.control.max_tokens: 450
+
+      models.treatment.name: treatment_qwen_4b
+      models.treatment.model_name: qwen3.5:4b
+      models.treatment.system_prompt: "You are a helpful assistant. Be concise by default. If the user asks for JSON, return only valid JSON. If the user asks for SQL or code, provide the SQL/code first, then a short explanation only if useful. Use bullet points only for comparisons or tradeoffs."
+      models.treatment.temperature: 0.2
+      models.treatment.max_tokens: 450
+
+  - experiment_id: size_4b_vs_9b
+    overrides:
+      models.control.name: control_qwen_4b
+      models.control.model_name: qwen3.5:4b
+      models.control.system_prompt: "You are a helpful assistant. Be concise by default. If the user asks for JSON, return only valid JSON. If the user asks for SQL or code, provide the SQL/code first, then a short explanation only if useful. Use bullet points only for comparisons or tradeoffs."
+      models.control.temperature: 0.2
+      models.control.max_tokens: 450
+
+      models.treatment.name: treatment_qwen_9b
+      models.treatment.model_name: qwen3.5:9b
+      models.treatment.system_prompt: "You are a helpful assistant. Be concise by default. If the user asks for JSON, return only valid JSON. If the user asks for SQL or code, provide the SQL/code first, then a short explanation only if useful. Use bullet points only for comparisons or tradeoffs."
+      models.treatment.temperature: 0.2
+      models.treatment.max_tokens: 450
+
+  - experiment_id: size_2b_vs_9b
+    overrides:
+      models.control.name: control_qwen_2b
+      models.control.model_name: qwen3.5:2b
+      models.control.system_prompt: "You are a helpful assistant. Be concise by default. If the user asks for JSON, return only valid JSON. If the user asks for SQL or code, provide the SQL/code first, then a short explanation only if useful. Use bullet points only for comparisons or tradeoffs."
+      models.control.temperature: 0.2
+      models.control.max_tokens: 450
+
+      models.treatment.name: treatment_qwen_9b
+      models.treatment.model_name: qwen3.5:9b
+      models.treatment.system_prompt: "You are a helpful assistant. Be concise by default. If the user asks for JSON, return only valid JSON. If the user asks for SQL or code, provide the SQL/code first, then a short explanation only if useful. Use bullet points only for comparisons or tradeoffs."
+      models.treatment.temperature: 0.2
+      models.treatment.max_tokens: 450

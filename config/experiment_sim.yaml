@@ -1,0 +1,31 @@
+experiment_name: llm_response_quality_mvp
+seed: 42
+
+simulation:
+  num_users: 200
+  conversations_per_user: 4
+  max_turns: 8
+
+models:
+  control:
+    name: qwen2.5:3b
+    quality_bias: 0.00
+    latency_mean_ms: 900
+    latency_std_ms: 120
+  treatment:
+    name: qwen3.5:9b
+    quality_bias: 0.20
+    latency_mean_ms: 980
+    latency_std_ms: 140
+
+metrics:
+  primary: rqi
+  secondary:
+    - resolution_rate
+    - abandon_rate
+    - retry_rate
+    - avg_turns
+
+output:
+  log_dir: logs/conversations
+  results_dir: results

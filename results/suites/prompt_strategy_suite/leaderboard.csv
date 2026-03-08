@@ -1,0 +1,4 @@
+suite_name,experiment_id,status,experiment_name,n_conversations,ate_rqi,ci_low_rqi,ci_high_rqi,ate_rqi_cuped,control_mean_rqi,treatment_mean_rqi,control_resolution_rate,treatment_resolution_rate,control_abandon_rate,treatment_abandon_rate,control_avg_latency_ms,treatment_avg_latency_ms,control_avg_tokens_out,treatment_avg_tokens_out
+prompt_strategy_suite,concise_vs_task_aware,ok,concise_vs_task_aware,200,0.0006,-0.3013,0.3009,0.0041,0.0427,0.0433,0.6771,0.6923,0.3229,0.3077,10879.56,11281.74,388.79,402.74
+prompt_strategy_suite,generic_vs_task_aware,ok,generic_vs_task_aware,200,-0.2259,-0.4919,0.0707,-0.2256,0.149,-0.0769,0.6667,0.6154,0.3333,0.3846,10752.09,11721.61,383.24,418.3
+prompt_strategy_suite,generic_vs_concise,ok,generic_vs_concise,200,-0.5388,-0.8306,-0.2541,-0.5363,0.4542,-0.0846,0.8333,0.6346,0.1667,0.3654,10410.37,11448.25,368.5,406.64

@@ -1,0 +1,2710 @@
+conversation_id,user_id,persona,task_id,task_type,task_difficulty,format_sensitive,turn,arm,model,adapter,backend_model_name,user_message,assistant_response,latency_ms,tokens_out,answer_score,format_ok,too_long,truncation_risk,verbosity_risk,followup,retry,abandon,resolved,frustration,debug_non_empty,debug_relevance_score,debug_verbosity_score,debug_uncertainty_penalty,debug_relevance_hits,debug_word_count,debug_sentence_count,debug_bullet_count,debug_json_like,debug_json_valid,debug_json_required_fields_present,debug_near_token_cap,debug_unfinished_ending,debug_dangling_structure,debug_uncertainty_markers_count
+conv_000001,user_0000,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5861.51,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000001,user_0000,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5826.56,450,0.1569,1,0,0.0,0.0,0,0,0,1,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000002,user_0000,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of `KeyError` in pandas groupby pipelines:
+
+1. **Column doesn't exist after groupby**
+   ```python
+   df.groupby('col').agg({'other_col': 'sum'})  # other_col must exist
+   ```
+
+2. **Column name changed during operation**
+   ```python
+   df['new_name'] = df['old_name']
+   df.groupby('key')['new_name'].sum()  # Use correct column name
+   ```
+
+3. **Missing values causing issues**
+   ```python
+   df.dropna().groupby(...).agg(...)  # Remove NaN before groupby
+   ```
+
+4. **Using `apply` with lambda that references non-existent columns**
+   ```python
+   df.groupby('key').apply(lambda x: x['col'].sum())  # Ensure 'col' exists in each group
+   ```
+
+**Debugging steps:**
+- Check column names: `print(df.columns.tolist())`
+- Verify groupby key exists: `print('key' in df.columns)`
+- Inspect grouped data: `print(df.groupby('key').head())`
+- Use `errors='ignore'` or check if column is numeric before aggregation
+
+**Quick fix:**
+```python
+df.groupby('key')[['col1', 'col2']].agg({'col1': 'sum', 'col2': 'mean'})
+```",10498.45,396,0.877,1,0,0.25,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,113,5,4,0,0,0,0,1,0,0
+conv_000003,user_0000,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8507.34,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000003,user_0000,curious_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(revenue) AS daily_revenue
+FROM orders
+JOIN customers ON orders.customer_id = customers.customer_id
+WHERE revenue IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day DESC, daily_revenue DESC;
+```
+
+**Assumptions:**
+- `orders` table contains: `order_id`, `customer_id`, `order_date`, `revenue`
+- `customers` table contains: `customer_id`, `country`
+- Revenue is stored as a numeric column in orders
+
+**Explanation:**
+- Joins orders with customers to get country information
+- Groups by date and country to aggregate daily revenue per country
+- Filters out NULL revenues
+- Orders results by most recent day first, then highest revenue",5339.63,286,0.9149,1,0,0.0,0.2,0,0,0,1,0.0855,1.0,1.0,1.0,0.0,2,96,1,7,0,0,0,0,0,0,0
+conv_000004,user_0000,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8319.55,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000005,user_0001,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8325.06,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000005,user_0001,curious_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,,8347.85,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000005,user_0001,curious_user,sql_generation,single_turn,0.4,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,,8359.32,450,0.139,1,0,0.0,0.0,1,0,0,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000005,user_0001,curious_user,sql_generation,single_turn,0.4,False,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(revenue) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day DESC, country;
+```
+
+**Key Details:**
+
+- `DATE(order_date)` extracts the date portion (removes time)
+- `SUM(revenue)` aggregates total revenue per day and country
+- `GROUP BY` groups results by both date and country
+- `WHERE order_date IS NOT NULL` filters out null dates
+- `ORDER BY` sorts by most recent first, then alphabetically by country
+
+**Assumptions:**
+- Table named `orders` with columns: `order_date`, `country`, `revenue`
+- If you need different column names or table structure, adjust accordingly",4819.65,256,0.8945,1,0,0.0,0.1,0,0,0,1,0.5363,1.0,1.0,1.0,0.0,2,99,1,7,0,0,0,0,0,0,0
+conv_000006,user_0001,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,8448.59,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000006,user_0001,curious_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5814.87,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000006,user_0001,curious_user,product_tradeoff,multi_turn,0.55,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5818.47,450,0.139,1,0,0.0,0.0,0,0,0,1,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000007,user_0001,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5805.16,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000007,user_0001,curious_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"I don't have access to your previous conversation history, so I can't clarify a specific answer you received before. To help you debug the pandas KeyError in your groupby pipeline, please share:
+
+1. **The exact error message** (including the key that's missing)
+2. **Your code snippet** (especially the `groupby` and operations after it)
+3. **Sample data** or a minimal reproducible example
+
+Common causes of `KeyError` in pandas groupby include:
+- Grouping by columns that don't exist in the DataFrame
+- Missing keys in the resulting groups when using `.get()` or similar
+- Using column names from one operation on another DataFrame
+
+Once you provide these details, I can give you a targeted fix.",3204.3,244,0.9469,1,0,0.0,0.0,0,0,0,1,0.041,1.0,1.0,1.0,0.0,2,113,5,3,0,0,0,0,0,0,0
+conv_000008,user_0001,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5822.15,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000009,user_0002,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5785.86,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000010,user_0002,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5811.09,450,0.1695,1,0,0.0,0.0,0,0,1,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000011,user_0002,expert_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5791.21,450,0.0195,0,0,0.0,0.0,1,1,0,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000011,user_0002,expert_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5828.51,450,0.0,0,0,0.0,0.0,1,0,0,0,0.7806,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000011,user_0002,expert_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5826.36,450,0.0,0,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000011,user_0002,expert_user,json_schema_task,format_sensitive,0.5,True,4,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5833.1,450,0.0,0,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000011,user_0002,expert_user,json_schema_task,format_sensitive,0.5,True,5,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5861.03,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000011,user_0002,expert_user,json_schema_task,format_sensitive,0.5,True,6,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5867.97,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000012,user_0002,expert_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8351.05,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000013,user_0003,impatient_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.","{""name"": ""John Doe"", ""age"": 30, ""city"": ""New York""}",6374.17,343,0.8664,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,0.684,0.0,2,8,1,0,1,1,1,0,0,0,0
+conv_000014,user_0003,impatient_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5822.93,450,0.159,1,0,0.0,0.0,0,0,0,1,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000015,user_0003,impatient_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5819.92,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000015,user_0003,impatient_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task python_debugging. Be more precise and complete.,,5825.06,450,0.1413,1,0,0.0,0.0,1,0,0,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000015,user_0003,impatient_user,python_debugging,multi_turn,0.65,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"I need the actual code and error details to debug this properly. Please provide:
+
+1. **The complete pandas code** you're running
+2. **The exact KeyError message** (including column/variable names)
+3. **What you expect vs what happens**
+
+Common causes for `KeyError` in groupby pipelines:
+
+- Column name mismatch between DataFrame and groupby key
+- Missing columns after filtering before groupby
+- Groupby keys that don't exist in the data
+- Using `.loc[]` with wrong index/column names
+
+**Example pattern to watch:**
+```python
+df.groupby('category')['value'].sum()  # KeyError if 'value' doesn't exist
+```
+
+Share your code and I'll give specific fixes.",3470.3,262,0.9102,1,0,0.0,0.0,1,0,0,0,0.2976,1.0,1.0,0.984,0.0,2,96,5,4,0,0,0,0,0,0,0
+conv_000015,user_0003,impatient_user,python_debugging,multi_turn,0.65,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"To debug a `KeyError` in a pandas `groupby` pipeline, I need your specific code and error details. Here's the essential checklist:
+
+## Common KeyError Causes in GroupBy
+
+| Issue | Example | Fix |
+|-------|---------|-----|
+| **Column missing** | `df.groupby('cat')['val'].sum()` when `'val'` doesn't exist | Check column names with `df.columns.tolist()` |
+| **Groupby key mismatch** | `df.groupby('status')` but data has `'Status'` (case-sensitive) | Use exact case: `df.groupby(df['status'])` |
+| **Filter before groupby** | Filter removes the groupby column | Apply filter after groupby or check columns first |
+| **Index vs Column confusion** | Using `.loc[]` with wrong index name | Verify `df.index.name` and column names separately |
+
+## Debugging Steps (Do These First)
+
+```python
+# 1. Check available columns
+print(df.columns.tolist())
+
+# 2. Verify groupby key exists
+print('groupby_key' in df.columns)
+
+# 3. Test groupby without aggregation first
+df.groupby('your_column').size()
+
+# 4. Show sample data
+print(df.head",5884.54,450,0.7256,1,0,0.75,0.2,1,0,0,0,0.3855,1.0,1.0,0.984,0.0,2,144,6,0,0,0,0,1,0,1,0
+conv_000015,user_0003,impatient_user,python_debugging,multi_turn,0.65,False,5,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"To debug a `KeyError` in pandas `groupby`, follow this exact workflow:
+
+## 1. Identify the Exact Error Location
+
+```python
+# Check where KeyError occurs
+import traceback
+try:
+    result = df.groupby('col')['other'].sum()
+except KeyError as e:
+    print(f""KeyError: {e}"")
+    traceback.print_exc()
+```
+
+## 2. Verify Column Names Precisely
+
+```python
+print(""Available columns:"", df.columns.tolist())
+print(""Groupby key exists:"", 'groupby_col' in df.columns)
+print(""Aggregation column exists:"", 'agg_col' in df.columns)
+```
+
+## 3. Common Fixes by Error Type
+
+| Error Pattern | Root Cause | Fix |
+|--------------|------------|-----|
+| `KeyError: 'value'` | Column `'value'` doesn't exist | Use correct name: `df['actual_name']` |
+| `KeyError: 'category'` | Groupby key missing | Check case: `df.groupby(df['Category'])` |
+| `KeyError: 'index'` | Using `.loc[]` incorrectly | Use `.iloc[]` or verify index name |
+
+## 4. Minimal Working Example
+
+```python
+import pandas as pd
+
+# Create sample data
+df = pd.DataFrame({
+    'category': ['A', 'B', 'A'],
+    'value': [10, 20, 30]
+})
+
+# This will raise KeyError if '",5982.51,450,0.7186,1,0,0.75,0.2,0,0,1,0,0.477,1.0,1.0,0.984,0.0,2,152,5,0,0,0,0,1,0,1,0
+conv_000016,user_0003,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8332.92,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000016,user_0003,impatient_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8338.17,450,0.1413,1,0,0.0,0.0,0,0,1,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000017,user_0004,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5826.37,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000017,user_0004,curious_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,,5814.74,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000017,user_0004,curious_user,python_debugging,multi_turn,0.65,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"I don't have access to your previous conversation history, so I can't clarify a specific answer that wasn't provided. To help you debug the pandas KeyError in your groupby pipeline:
+
+**Please share:**
+- The code causing the error
+- The exact error message
+- Sample data structure (if applicable)
+
+**Common causes of KeyError in groupby:**
+- Column names don't match after grouping
+- Missing values in the key column
+- Data types mismatch between columns
+- Grouping on a column that doesn't exist in the DataFrame
+
+Once you provide your code, I can give specific guidance.",3294.11,249,0.913,1,0,0.0,0.1,0,0,0,1,0.2951,1.0,1.0,1.0,0.0,2,96,2,7,0,0,0,0,0,0,0
+conv_000018,user_0004,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8325.01,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000018,user_0004,curious_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,,8336.94,450,0.1569,1,0,0.0,0.0,0,0,0,1,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000019,user_0004,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5819.06,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000020,user_0004,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8324.89,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000021,user_0005,expert_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes and fixes for pandas `KeyError` in groupby pipelines:
+
+```python
+# 1. Check column existence
+print(df.columns.tolist())
+print(df['column_name'].dtype)
+
+# 2. Handle whitespace/case issues
+df = df.rename(columns={' col ': 'col'})  # Fix spacing
+df = df.rename(columns=lambda x: x.strip().lower())  # Normalize
+
+# 3. Check for NaN in groupby keys
+df = df.dropna(subset=['group_col'])
+
+# 4. Use .get() or default values
+result = df.groupby('col').agg({'value': 'mean'})
+```
+
+**Debugging checklist:**
+- Verify column names match exactly (case-sensitive)
+- Check for hidden characters (`repr(df.columns)`)
+- Ensure groupby keys have no NaN values
+- Confirm the DataFrame hasn't been modified between operations
+
+**If using chained operations:**
+```python
+# ❌ Avoid this (can cause KeyError if intermediate fails)
+df.groupby('col').agg({'val': 'sum'}).reset_index()
+
+# ✅ Better: check first
+if 'col' in df.columns:
+    result = df.groupby('col').agg({'val': 'sum'})
+```",6711.54,361,0.8725,1,0,0.25,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,125,5,4,0,0,0,0,1,0,0
+conv_000022,user_0005,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5822.47,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000023,user_0005,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8328.07,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000023,user_0005,expert_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day, country;
+```
+
+**Key Details:**
+
+- `DATE(order_date)` extracts the date portion from the timestamp
+- `SUM(amount)` aggregates revenue per day and country
+- `WHERE order_date IS NOT NULL` filters out null dates
+- `GROUP BY` combines both date and country for grouping
+- `ORDER BY` sorts results chronologically, then alphabetically by country
+
+**Assumptions:**
+- Table: `orders`
+- Columns: `order_date`, `country`, `amount`
+- Date column is typically a TIMESTAMP or DATETIME type",5464.97,293,0.9102,1,0,0.0,0.2,0,0,0,1,0.0901,1.0,1.0,1.0,0.0,2,93,1,8,0,0,0,0,0,0,0
+conv_000024,user_0005,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5814.42,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000025,user_0006,expert_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8328.59,450,0.0195,0,0,0.0,0.0,0,0,1,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000026,user_0006,expert_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5831.13,450,0.1695,1,0,0.0,0.0,0,0,1,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000027,user_0006,expert_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8316.48,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000028,user_0006,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5822.44,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000029,user_0007,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5799.01,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000029,user_0007,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5833.2,450,0.0,0,0,0.0,0.0,1,1,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000029,user_0007,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5843.97,450,0.0,0,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000029,user_0007,curious_user,json_schema_task,format_sensitive,0.5,True,4,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5860.67,450,0.0,0,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000029,user_0007,curious_user,json_schema_task,format_sensitive,0.5,True,5,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5833.87,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000029,user_0007,curious_user,json_schema_task,format_sensitive,0.5,True,6,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5874.82,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000030,user_0007,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"### Common Causes & Fixes for `KeyError` in GroupBy Pipelines
+
+1. **Column Name Mismatch**
+   ```python
+   # Check column names after groupby
+   print(df.columns)  # Verify exact spelling/case
+   
+   # Use .get() with default to avoid KeyError
+   result = df.groupby('col').agg({'value': 'mean'})
+   ```
+
+2. **Grouping by Non-Existent Column**
+   ```python
+   if 'group_col' not in df.columns:
+       raise ValueError(""Column 'group_col' does not exist"")
+   ```
+
+3. **Accessing Columns After GroupBy**
+   ```python
+   # ❌ Wrong (may cause KeyError)
+   grouped['value'].mean()
+   
+   # ✅ Correct
+   grouped['value'].mean()  # Use .agg() for multiple columns
+   ```
+
+4. **Dynamic Column Handling**
+   ```python
+   # Use get() with default value
+   col = df.columns.get('target_col', 'default_col')
+   ```
+
+### Debugging Checklist
+- [ ] Verify column names exist in `df` before groupby
+- [ ] Check for",8349.23,450,0.811,1,0,0.55,0.2,0,0,0,1,0.0126,1.0,1.0,1.0,0.0,2,116,5,2,0,0,0,1,0,0,0
+conv_000031,user_0007,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5819.71,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000031,user_0007,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5806.55,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000031,user_0007,curious_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5838.75,450,0.139,1,0,0.0,0.0,0,0,0,1,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000032,user_0007,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5811.03,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000032,user_0007,curious_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"I don't have access to your previous conversation history, so I can't clarify a specific answer. However, I can help you debug a pandas `KeyError` in a groupby pipeline right now.
+
+## Common Causes of KeyError in GroupBy
+
+| Issue | Example | Fix |
+|-------|---------|-----|
+| Missing column in DataFrame | `df.groupby('A')['B'].sum()` where 'B' doesn't exist | Check columns with `df.columns` |
+| Wrong groupby key | `df.groupby('wrong_key')` instead of `'correct_key'` | Verify column names |
+| Empty groups after filtering | Filter removes all rows for a category | Check filtered data before grouping |
+| Mismatched index/columns | Grouping by index when you meant columns | Use `.loc[]` or `.iloc[]` explicitly |
+
+## Quick Debug Steps
+
+```python
+# 1. Check available columns
+print(df.columns)
+
+# 2. Verify groupby key exists
+df.groupby('column_name').head()
+
+# 3. Inspect data types
+df.dtypes
+
+# 4. Check for empty groups
+df.groupby('column_name').size()
+
+# 5. Use .reset_index() if needed
+result = df.groupby('col')['other'].sum().reset_index()
+```
+
+**What's your specific error?** Share the code snippet and I'll help you pinpoint the issue.",5462.64,421,0.9149,1,0,0.0,0.2,0,0,0,1,0.0855,1.0,1.0,1.0,0.0,2,171,8,0,0,0,0,0,0,0,0
+conv_000033,user_0008,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8432.25,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000033,user_0008,impatient_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8344.17,450,0.1413,1,0,0.0,0.0,0,0,1,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000034,user_0008,impatient_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5789.22,450,0.009,0,0,0.0,0.0,1,0,0,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000034,user_0008,impatient_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5826.29,450,0.0,0,0,0.0,0.0,1,0,0,0,0.7859,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000034,user_0008,impatient_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5815.04,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000035,user_0008,impatient_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5787.99,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000035,user_0008,impatient_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5806.6,450,0.1413,1,0,0.0,0.0,0,0,1,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000036,user_0008,impatient_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8436.88,450,0.009,0,0,0.0,0.0,1,1,0,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000036,user_0008,impatient_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"```json
+{
+  ""name"": ""John"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```",5729.59,307,0.7962,1,0,0.25,0.1,0,0,0,1,0.3478,1.0,1.0,0.684,0.0,2,11,1,0,1,1,1,0,1,0,0
+conv_000037,user_0009,impatient_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5777.49,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000038,user_0009,impatient_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8383.48,450,0.009,0,0,0.0,0.0,1,0,0,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000038,user_0009,impatient_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"I apologize for the confusion. Looking at our conversation history, I did not actually provide a JSON schema in my previous responses - I only returned an empty JSON object `{}` without explanation.
+
+If you need a JSON schema definition, here's a proper example:
+
+```json
+{
+  ""$schema"": ""http://json-schema.org/draft-07/schema#"",
+  ""type"": ""object"",
+  ""properties"": {
+    ""name"": {
+      ""type"": ""string""
+    },
+    ""age"": {
+      ""type"": ""integer"",
+      ""minimum"": 0
+    },
+    ""city"": {
+      ""type"": ""string""
+    }
+  },
+  ""required"": [""name"", ""age"", ""city""]
+}
+```
+
+**Key details:**
+- Defines the structure for objects with name, age, and city fields
+- Specifies data types (string, integer)
+- Sets validation rules (minimum age of 0)
+- Marks all three fields as required",6207.57,333,0.7867,0,0,0.0,0.1,1,1,0,0,0.3821,1.0,1.0,0.984,0.0,2,111,3,4,1,0,0,0,0,0,0
+conv_000038,user_0009,impatient_user,json_schema_task,format_sensitive,0.5,True,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"I apologize for the confusion. Let me provide a complete and precise JSON schema definition:
+
+```json
+{
+  ""$schema"": ""http://json-schema.org/draft-07/schema#"",
+  ""title"": ""Person"",
+  ""description"": ""Schema for person data with name, age, and city fields"",
+  ""type"": ""object"",
+  ""properties"": {
+    ""name"": {
+      ""type"": ""string"",
+      ""minLength"": 1,
+      ""maxLength"": 100,
+      ""description"": ""Full name of the person""
+    },
+    ""age"": {
+      ""type"": ""integer"",
+      ""minimum"": 0,
+      ""maximum"": 150,
+      ""description"": ""Age in years""
+    },
+    ""city"": {
+      ""type"": ""string"",
+      ""minLength"": 1,
+      ""maxLength"": 100,
+      ""description"": ""City of residence""
+    }
+  },
+  ""required"": [""name"", ""age"", ""city""],
+  ""additionalProperties"": false
+}
+```
+
+**Complete breakdown:**
+
+| Field | Purpose | Constraints |
+|-------|---------|-------------|
+| `$schema` | JSON Schema version reference | draft-07 standard |
+| `title` | Human-readable name | ""Person",8427.44,450,0.7104,1,0,0.55,0.2,0,0,1,0,0.4779,1.0,1.0,0.984,0.0,2,114,2,0,1,1,0,1,0,0,0
+conv_000039,user_0009,impatient_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8327.41,450,0.159,1,0,0.0,0.0,1,0,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000039,user_0009,impatient_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS order_date,
+    country,
+    SUM(amount) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_date, country;
+```
+
+**Key details:**
+- `DATE(order_date)` extracts the date portion from datetime columns
+- `SUM(amount)` aggregates revenue per day/country
+- `GROUP BY` groups results by both dimensions
+- `WHERE` filters out NULL dates if needed
+- `ORDER BY` sorts for readability
+
+**Assumptions about schema:**
+- Table: `orders` (or similar transaction table)
+- Columns: `order_date`, `country`, `amount`",5243.97,281,0.8967,1,0,0.0,0.2,0,0,0,1,0.1021,1.0,1.0,0.984,0.0,2,79,1,7,0,0,0,0,0,0,0
+conv_000040,user_0009,impatient_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes and fixes for pandas `KeyError` in a `groupby` pipeline:
+
+### 1. **Column doesn't exist**
+```python
+# Check if column exists
+if 'your_column' not in df.columns:
+    print(""Column missing!"")
+```
+
+### 2. **Grouping by non-existent key**
+```python
+# Verify groupby keys
+print(df.groupby('group_col').groups.keys())
+```
+
+### 3. **Column renamed during processing**
+```python
+# Use .rename() before groupby or track column changes
+df = df.rename(columns={'old_name': 'new_name'})
+```
+
+### 4. **Case sensitivity**
+```python
+print(df.columns.tolist())  # Check exact casing
+```
+
+### 5. **Accessing aggregated results incorrectly**
+```python
+# Use .agg() with proper column references
+result = df.groupby('group_col')['value_col'].mean()
+```
+
+### Debug checklist:
+- ✅ Confirm all columns exist before groupby
+- ✅ Check for any prior `.drop()` or `.rename()` operations
+- ✅ Verify no filtering removed the grouping column",8357.0,450,0.7934,1,0,0.55,0.2,0,0,0,1,0.0214,1.0,1.0,0.984,0.0,2,123,6,3,0,0,0,1,0,0,0
+conv_000041,user_0010,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8326.57,450,0.1695,1,0,0.0,0.0,1,1,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000041,user_0010,expert_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(total_amount) AS daily_revenue
+FROM orders
+JOIN customers ON orders.customer_id = customers.customer_id
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day DESC, daily_revenue DESC;
+```
+
+**Assumptions:**
+- `orders` table: `order_date`, `customer_id`, `total_amount`
+- `customers` table: `customer_id`, `country`
+- `order_date` is a datetime/timestamp column
+
+**Explanation:**
+- Joins orders with customers to get country information
+- Groups by day and country to aggregate revenue per location per day
+- Orders results by date (newest first) and revenue (highest first)
+
+**Adjustments needed if your schema differs:**
+- Replace `order_date` with your actual date column name
+- Replace `total_amount` with your revenue column name
+- Add any necessary filters (e.g., exclude test orders, specific countries)",6197.26,333,0.9102,1,0,0.0,0.2,0,0,0,1,0.0901,1.0,1.0,1.0,0.0,2,119,1,9,0,0,0,0,0,0,0
+conv_000042,user_0010,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5822.98,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000042,user_0010,expert_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5845.76,450,0.1522,1,0,0.0,0.0,1,0,0,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000042,user_0010,expert_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5841.62,450,0.1342,1,0,0.0,0.0,1,0,0,0,0.6761,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000042,user_0010,expert_user,sql_generation,single_turn,0.4,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5833.88,450,0.1154,1,0,0.0,0.0,0,0,1,0,0.9198,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000043,user_0010,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5783.73,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000044,user_0010,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8419.9,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000045,user_0011,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5830.63,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000045,user_0011,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5829.1,450,0.1569,1,0,0.0,0.0,1,1,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000045,user_0011,curious_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5842.23,450,0.139,1,0,0.0,0.0,0,0,0,1,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000046,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8332.21,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000046,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"# Product Launch Strategy Comparison
+
+## Strategy 1: Big Bang Launch (All-at-Once)
+**Approach:** Release all features and marketing simultaneously to maximum audience
+
+### Tradeoffs:
+- **Pros:**
+  - Maximum initial impact and media attention
+  - Faster time-to-market for full product
+  - Captures early adopters quickly
+
+- **Cons:**
+  - Higher upfront risk if something fails
+  - Limited ability to iterate based on feedback
+  - Requires more resources upfront
+
+## Strategy 2: Phased/Soft Launch (Gradual Rollout)
+**Approach:** Release to limited audience first, then expand gradually
+
+### Tradeoffs:
+- **Pros:**
+  - Lower initial risk and resource commitment
+  - Ability to gather and act on user feedback
+  - Can fix issues before full launch
+
+- **Cons:**
+  - Slower market penetration
+  - May miss early momentum window
+  - Requires more planning for rollout phases
+
+## Key Decision Factors:
+- **Product complexity** (simple = phased, complex = big bang)
+- **Market urgency** (urgent = big bang, planned = phased)
+- **Risk tolerance** (high risk = phased, low risk = big bang)
+- **Resource availability** (limited = phased, abundant = big bang)
+
+Which strategy fits your specific product and market context?",7269.53,392,0.8566,1,0,0.0,0.4,0,0,0,1,0.1432,1.0,1.0,0.836,0.0,2,183,1,20,0,0,0,0,0,0,0
+conv_000047,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8326.13,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000047,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"There was no prior answer provided in this conversation. Here's a concise comparison of two common product launch strategies:
+
+**1. Big Bang Launch (Full Release)**  
+- **Pros**: Immediate market impact, maximizes early adoption momentum.  
+- **Cons**: High risk if issues arise; limited ability to fix problems before full rollout.  
+
+**2. Phased Rollout (Gradual Release)**  
+- **Pros**: Allows testing in controlled environments; easier to gather feedback and iterate.  
+- **Cons**: Slower time-to-market; may miss early adopters or create uneven customer experiences.  
+
+**Tradeoffs**:  
+- Speed vs. Stability: Big Bang prioritizes speed but risks instability; phased prioritizes stability but sacrifices speed.  
+- Resource Allocation: Big Bang requires concentrated upfront resources; phased spreads effort over time.  
+- Customer Feedback: Phased enables iterative improvements",8347.56,450,0.7539,1,0,0.55,0.45,1,0,0,0,0.2912,1.0,1.0,1.0,0.0,2,119,11,7,0,0,0,1,0,0,0
+conv_000047,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8420.2,450,0.1507,1,0,0.0,0.0,1,0,0,0,0.5172,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000047,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8439.73,450,0.1326,1,0,0.0,0.0,1,0,0,0,0.7523,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000047,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,5,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8436.16,450,0.1138,1,0,0.0,0.0,1,0,0,0,0.9968,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000047,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,6,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8471.51,450,0.0943,1,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000048,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8338.54,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000048,user_0011,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"**Soft Launch vs. Hard Launch: Tradeoffs**  
+
+- **Soft Launch**  
+  - *Pros*: Lower risk (test with limited audience), gather real-world feedback, adjust product before full release.  
+  - *Cons*: Slower market penetration, potential brand perception as ""unpolished,"" delayed revenue growth.  
+
+- **Hard Launch**  
+  - *Pros*: Immediate visibility, strong momentum, captures early adopters quickly.  
+  - *Cons*: Higher upfront costs (marketing, inventory), risk of failure if product isn't fully validated, less flexibility for mid-launch changes.  
+
+**Key Tradeoff**: Risk mitigation (soft) vs. speed/impact (hard). Choose based on product readiness, market urgency, and resource constraints.",7975.4,430,0.9149,1,0,0.0,0.2,0,0,0,1,0.0855,1.0,1.0,1.0,0.0,2,89,8,6,0,0,0,0,0,0,0
+conv_000049,user_0012,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8321.22,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000050,user_0012,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of `KeyError` in pandas groupby pipelines:
+
+1. **Column name mismatch** – Column referenced in aggregation doesn't exist after groupby
+2. **Index reset issues** – GroupBy changes index; subsequent operations may reference wrong columns
+3. **Chained operations** – Modifying DataFrame between steps can drop/renamed columns
+4. **Missing values** – NaN handling can cause column alignment errors
+
+### Debugging Steps:
+
+```python
+# 1. Check available columns
+print(df.columns.tolist())
+
+# 2. Verify groupby columns exist
+assert col_name in df.columns
+
+# 3. Use reset_index() if needed
+df = df.groupby(...).reset_index()
+
+# 4. Avoid chained indexing
+df['new_col'] = df['existing_col'].sum()  # Not: df['col']['new']
+```
+
+### Quick Fix Template:
+
+```python
+result = (df
+    .groupby('group_col')
+    .agg({'value_col': 'sum'})  # Use column names that exist
+    .reset_index())
+```
+
+If you share your specific code, I can pinpoint the exact issue.",6541.94,352,0.908,1,0,0.0,0.35,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,129,9,0,0,0,0,0,0,0,0
+conv_000051,user_0012,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8321.2,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000051,user_0012,curious_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,,8347.04,450,0.1569,1,0,0.0,0.0,0,0,0,1,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000052,user_0012,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"### Common Causes & Solutions for pandas GroupBy KeyError
+
+**Typical Error:**
+```python
+df.groupby('col').agg({'value': 'mean'})  # KeyError if 'value' column doesn't exist
+```
+
+**Common Causes:**
+
+- Column name typo or case mismatch
+- Column was dropped before groupby
+- Column name changed after initial selection
+- Using `.loc` with wrong index label
+
+**Debug Steps:**
+
+1. **Check available columns:**
+   ```python
+   print(df.columns.tolist())
+   ```
+
+2. **Verify column exists before groupby:**
+   ```python
+   if 'value' in df.columns:
+       result = df.groupby('col').agg({'value': 'mean'})
+   else:
+       raise KeyError(""Column 'value' not found"")
+   ```
+
+3. **Use `in` operator for safety:**
+   ```python
+   cols_to_agg = ['value'] if 'value' in df.columns else []
+   result = df.groupby('col').agg({c: 'mean' for c in cols_to_agg})
+   ```
+
+4. **Check for whitespace/hidden characters:**
+   ```python
+   print(repr(df.columns))  # Shows actual column names with quotes
+   ```
+
+**Quick Fix Template:**
+```python
+# Safe aggregation with error handling
+cols = [c.strip().lower() for c in df.columns if 'value' in c.lower()]
+result = df.groupby('col').agg({c: 'mean' for c in cols})
+```
+
+If you share your specific code, I can pinpoint the exact issue.",7561.33,408,0.932,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,164,5,4,0,0,0,0,0,0,0
+conv_000053,user_0013,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    date,
+    country,
+    SUM(amount) AS daily_revenue
+FROM transactions
+GROUP BY date, country
+ORDER BY date, daily_revenue DESC;
+```
+
+**Assumptions:**
+- `transactions` table contains: `date`, `country`, `amount`
+- Use `SUM()` to aggregate revenue per day and country
+- `GROUP BY` on both dimensions for the breakdown",3105.34,164,0.9595,1,0,0.0,0.0,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,46,1,3,0,0,0,0,0,0,0
+conv_000054,user_0013,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8326.72,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000054,user_0013,expert_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day, country;
+```
+
+**Key Details:**
+- `DATE(order_date)` extracts the date portion from datetime columns
+- `SUM(amount)` aggregates revenue per day and country
+- `GROUP BY` groups results by day and country
+- `WHERE order_date IS NOT NULL` filters out null dates
+- `ORDER BY` sorts chronologically, then alphabetically by country
+
+**Assumptions:**
+- Table: `orders`
+- Columns: `order_date`, `country`, `amount`",4573.2,244,0.9262,1,0,0.0,0.1,0,0,0,1,0.0678,1.0,1.0,1.0,0.0,2,81,1,7,0,0,0,0,0,0,0
+conv_000055,user_0013,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5837.46,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000056,user_0013,expert_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8329.22,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000057,user_0014,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8325.31,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000058,user_0014,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8323.1,450,0.159,1,0,0.0,0.0,1,0,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000058,user_0014,impatient_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"**Strategy 1: Big Bang Launch**  
+- **Pros**: Maximum initial visibility, rapid market penetration, strong brand momentum.  
+- **Cons**: High upfront costs, risk of overwhelming support systems, potential for negative feedback if unprepared.  
+
+**Strategy 2: Soft/Phased Launch**  
+- **Pros**: Lower risk, allows iterative improvements, targeted early",8334.72,450,0.7757,1,0,0.55,0.2,0,0,0,1,0.2522,1.0,1.0,0.984,0.0,2,45,3,3,0,0,0,1,0,0,0
+conv_000059,user_0014,impatient_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5823.67,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000059,user_0014,impatient_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5818.27,450,0.1413,1,0,0.0,0.0,0,0,1,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000060,user_0014,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8329.56,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000061,user_0015,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5821.55,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000062,user_0015,expert_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5812.42,450,0.0195,0,0,0.0,0.0,1,0,0,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000062,user_0015,expert_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5804.31,450,0.0,0,0,0.0,0.0,0,0,1,0,0.7806,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000063,user_0015,expert_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"### Common Causes & Solutions for pandas GroupBy KeyError
+
+**Typical Cause:** Column doesn't exist after groupby operations or column name mismatch.
+
+```python
+# Problematic pattern
+df.groupby('category')['value'].mean()  # KeyError if 'value' missing in some groups
+
+# Solution 1: Check columns first
+print(df.columns.tolist())
+
+# Solution 2: Use safe access with .get()
+df.groupby('category').apply(lambda x: x.get('value', None))
+
+# Solution 3: Ensure column exists before groupby
+if 'value' in df.columns:
+    result = df.groupby('category')['value'].mean()
+else:
+    raise KeyError(""Column 'value' not found"")
+```
+
+**Quick Debug Checklist:**
+- [ ] Verify all columns exist: `df.columns.tolist()`
+- [ ] Check for whitespace/encoding issues: `' col_name'.strip()`
+- [ ] Ensure no case mismatch: `'Value'` vs `'value'`
+- [ ] Use `.agg()` instead of chained access when possible
+
+**Example Fix:**
+```python
+# Instead of this (error-prone):
+df.groupby('category')['value'].sum()
+
+# Use this (safer):
+df.groupby('category').agg(value_sum=('value', 'sum'))
+```",6413.19,345,0.8725,1,0,0.25,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,132,2,4,0,0,0,0,1,0,0
+conv_000064,user_0015,expert_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5824.96,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000065,user_0016,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8326.99,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000066,user_0016,impatient_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5834.81,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000067,user_0016,impatient_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5821.6,450,0.159,1,0,0.0,0.0,0,0,0,1,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000068,user_0016,impatient_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8320.14,450,0.159,1,0,0.0,0.0,1,0,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000068,user_0016,impatient_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY day, country;
+```
+
+**Assumptions:**
+- Table: `orders` with columns `order_date`, `country`, `amount`
+- `order_date` is a datetime/timestamp column
+- `amount` is numeric (revenue per order)
+
+**Key details:**
+- Uses `DATE()` to extract date from timestamp
+- Filters out NULL dates
+- Groups by both day and country for granularity
+- Orders results chronologically by country",4854.85,259,0.9127,1,0,0.0,0.1,1,0,0,0,0.0799,1.0,1.0,0.984,0.0,2,77,1,7,0,0,0,0,0,0,0
+conv_000068,user_0016,impatient_user,sql_generation,single_turn,0.4,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY day, country;
+```
+
+**Important Details:**
+
+| Component | Purpose |
+|-----------|---------|
+| `DATE(order_date)` | Extracts date from timestamp for daily granularity |
+| `SUM(amount)` | Aggregates revenue per day/country |
+| `WHERE order_date IS NOT NULL` | Excludes invalid/missing dates |
+| `GROUP BY` | Groups results by both dimensions |
+| `ORDER BY` | Sorts chronologically, then alphabetically |
+
+**Prerequisites:**
+- Table: `orders`
+- Columns: `order_date` (datetime), `country` (string), `amount` (numeric)
+
+**Note:** Adjust column names if your schema differs.",4942.89,261,0.94,1,0,0.0,0.0,0,0,1,0,0.0,1.0,1.0,0.984,0.0,2,102,1,2,0,0,0,0,0,0,0
+conv_000069,user_0017,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8316.91,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000070,user_0017,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8324.39,450,0.159,1,0,0.0,0.0,1,0,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000070,user_0017,impatient_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"# Product Launch Strategy Comparison
+
+## Two Common Strategies
+
+### 1. Big Bang (All-at-Once) Launch
+**Approach:** Release all features and markets simultaneously
+
+**Pros:**
+- Maximum initial impact and media attention
+- Faster time-to-market for full product
+- Captures early adopters quickly
+
+**Cons:**
+- Higher upfront risk and cost
+- All-or-nothing failure potential
+- Requires extensive pre-launch preparation
+
+### 2. Gradual/Staged Launch
+**Approach:** Release in phases (features, regions, or user segments)
+
+**Pros:**
+- Lower initial risk
+- Easier to gather feedback and iterate
+- Better resource allocation
+
+**Cons:**
+- Slower market penetration
+- May miss early momentum window
+- Can create customer frustration with incomplete features
+
+## Key Tradeoffs
+
+| Factor | Big Bang | Gradual |
+|--------|----------|---------|
+| Risk | High upfront | Distributed over time |
+| Speed to full launch | Fast | Slower |
+| Feedback loop | Limited initially | Continuous |
+| Resource demand | Concentrated spike | Spread out |
+| Market impact | Immediate | Builds gradually |
+
+**Recommendation:** Choose based on product complexity, market readiness, and risk tolerance. Early-stage products often benefit from gradual launches; established products may warrant big bang approaches.",6615.76,356,0.8359,1,0,0.0,0.4,0,0,0,1,0.1611,1.0,1.0,0.804,0.0,2,190,4,12,0,0,0,0,0,0,0
+conv_000071,user_0017,impatient_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(revenue) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day DESC, country;
+```
+
+**Explanation:**
+- Groups orders by date and country
+- Sums revenue for each group
+- Filters out null dates
+- Orders by most recent first",2842.85,150,0.9464,1,0,0.0,0.0,1,0,0,0,0.0,1.0,1.0,0.984,0.0,2,51,1,4,0,0,0,0,0,0,0
+conv_000071,user_0017,impatient_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"**Clarified SQL Breakdown:**
+
+- **`DATE(order_date)`**: Converts timestamped `order_date` to a date-only value (ignores time). Ensures all orders on the same calendar day group together, regardless of time.  
+  *Without this, rows might split by",8374.62,450,0.4134,1,0,0.55,0.2,0,0,1,0,0.212,1.0,0.0,0.984,0.0,0,33,3,1,0,0,0,1,0,0,0
+conv_000072,user_0017,impatient_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5834.97,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000073,user_0018,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8324.24,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000074,user_0018,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8331.18,450,0.024,0,0,0.0,0.0,0,0,1,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000075,user_0018,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5842.65,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000075,user_0018,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5836.75,450,0.1569,1,0,0.0,0.0,1,1,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000075,user_0018,curious_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5832.68,450,0.139,1,0,0.0,0.0,1,0,0,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000075,user_0018,curious_user,sql_generation,single_turn,0.4,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5846.1,450,0.1205,1,0,0.0,0.0,0,0,0,1,0.9103,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000076,user_0018,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8314.56,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000076,user_0018,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8329.22,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000076,user_0018,curious_user,product_tradeoff,multi_turn,0.55,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8348.07,450,0.139,1,0,0.0,0.0,0,0,0,1,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000077,user_0019,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5820.27,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000077,user_0019,expert_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5824.89,450,0.1522,1,0,0.0,0.0,0,0,0,1,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000078,user_0019,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8339.58,450,0.1695,1,0,0.0,0.0,1,1,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000078,user_0019,expert_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,"```sql
+SELECT 
+    DATE(order_date) AS day,
+    country,
+    SUM(revenue) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY day, daily_revenue DESC;
+```
+
+**Assumptions:**
+- Table: `orders` (or similar sales/transactions table)
+- Columns: `order_date`, `country`, `revenue` (amount column name may vary)
+
+**If your schema differs**, adjust column names accordingly. For example, if revenue is in a separate `line_items` table:
+
+```sql
+SELECT 
+    DATE(o.order_date) AS day,
+    o.country,
+    SUM(li.quantity * li.unit_price) AS daily_revenue
+FROM orders o
+JOIN line_items li ON o.order_id = li.order_id
+WHERE o.order_date IS NOT NULL
+GROUP BY DATE(o.order_date), o.country
+ORDER BY day, daily_revenue DESC;
+```
+
+**Key considerations:**
+- Use `DATE()` or `CAST(... AS DATE)` depending on your SQL dialect
+- Handle timezones if needed: `CONVERT_TZ(order_date, 'UTC', 'YOUR_TIMEZONE')`
+- Filter out NULL dates to avoid incorrect grouping",7246.09,390,0.9102,1,0,0.0,0.2,0,0,0,1,0.0901,1.0,1.0,1.0,0.0,2,129,3,5,0,0,0,0,0,0,0
+conv_000079,user_0019,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5823.21,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000079,user_0019,expert_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5811.09,450,0.1522,1,0,0.0,0.0,1,1,0,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000079,user_0019,expert_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5845.03,450,0.1342,1,0,0.0,0.0,1,1,0,0,0.6761,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000079,user_0019,expert_user,sql_generation,single_turn,0.4,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5852.04,450,0.1154,1,0,0.0,0.0,0,0,0,1,0.9198,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000080,user_0019,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    DATE(transaction_date) AS day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM transactions
+GROUP BY DATE(transaction_date), country
+ORDER BY day, country;
+```
+
+**Assumptions:**
+- Table: `transactions`
+- Columns: `transaction_date`, `country`, `amount`
+
+**Notes:**
+- Adjust column names to match your schema
+- Use `CAST(transaction_date AS DATE)` if needed for date formatting",3607.51,191,0.9595,1,0,0.0,0.0,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,48,1,4,0,0,0,0,0,0,0
+conv_000081,user_0020,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8329.66,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000081,user_0020,curious_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"```json
+{
+  ""name"": ""John Doe"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```
+
+**Clarification:** My previous response was incomplete - I should have provided actual JSON data with the requested fields (name, age, city). The above is a valid example showing:
+- `name`: string field for person's name
+- `age`: number field for age
+- `city`: string field for location",3438.28,182,0.9333,1,0,0.0,0.0,0,0,0,1,0.2166,1.0,1.0,1.0,0.0,2,59,2,3,1,1,1,0,0,0,0
+conv_000082,user_0020,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8333.94,450,0.024,0,0,0.0,0.0,0,0,1,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000083,user_0020,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5817.83,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000084,user_0020,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8328.38,450,0.024,0,0,0.0,0.0,1,1,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000084,user_0020,curious_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"```json
+{
+  ""name"": ""John"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```",6020.26,323,0.8169,1,0,0.25,0.1,1,0,0,0,0.3298,1.0,1.0,0.716,0.0,2,11,1,0,1,1,1,0,1,0,0
+conv_000084,user_0020,curious_user,json_schema_task,format_sensitive,0.5,True,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"## Clarification for `json_schema_task` Response
+
+### JSON Schema Provided
+
+```json
+{
+  ""name"": ""John"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```
+
+### Field Details
+
+| Field | Type | Description | Example Value |
+|-------|------|-------------|---------------|
+| `name` | string | Person's full name | `""John""` |
+| `age` | integer | Age in years | `30` |
+| `city` | string | City of residence | `""New York""` |
+
+### Schema Characteristics
+
+- **Required fields**: All three fields are required (no optional flags)
+- **Data types**: String for text, integer for numeric age
+- **No validation constraints**: No min/max values or pattern restrictions included",4625.44,245,0.9376,1,0,0.0,0.0,1,0,0,0,0.1611,1.0,1.0,1.0,0.0,2,103,1,3,1,1,1,0,0,0,0
+conv_000084,user_0020,curious_user,json_schema_task,format_sensitive,0.5,True,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"## Clarification for `json_schema_task` Response
+
+### What Was Provided
+
+A sample JSON object with three fields:
+
+```json
+{
+  ""name"": ""John"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```
+
+### Key Details
+
+- **Purpose**: Demonstrates a basic user profile schema
+- **Fields**:
+  - `name` (string): Person's name
+  - `age` (integer): Numeric age value
+  - `city` (string): Location/city name
+- **Format**: Valid JSON structure with proper quoting and syntax
+
+### Schema Context
+
+This represents a minimal user data model. In a full schema definition, you might also include:
+- Field types (string, integer)
+- Required/optional flags
+- Validation rules (min/max values, patterns)",5167.52,271,0.9351,1,0,0.0,0.1,0,0,0,1,0.0079,1.0,1.0,1.0,0.0,2,99,2,9,1,1,1,0,0,0,0
+conv_000085,user_0021,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5819.8,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000086,user_0021,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"## Common Causes & Solutions
+
+### 1. Column Not in Grouped Data
+```python
+# Error: KeyError on column 'value' after groupby
+df.groupby('category')['value'].sum()  # 'value' doesn't exist
+```
+
+**Fix:** Check columns first
+```python
+print(df.columns)  # Verify column exists
+```
+
+### 2. Column Name Mismatch (Whitespace/Case)
+```python
+# Error: KeyError on 'Category' vs 'category'
+df.groupby('category')['Category'].sum()  # Case mismatch
+```
+
+**Fix:** Standardize names
+```python
+df.columns = df.columns.str.strip().str.lower()
+```
+
+### 3. Missing Values in Group Key
+```python
+# Error: KeyError if group key has NaN
+df.groupby('category').mean()  # 'category' contains NaN
+```
+
+**Fix:** Drop or fill NaN in group keys
+```python
+df = df.dropna(subset=['category'])
+# OR
+df['category'] = df['category'].fillna('Unknown')
+```
+
+### 4. Solution Template
+```python
+# Safe groupby pipeline
+def safe_groupby(df, key_col, agg_cols):
+    # Validate columns exist
+    for col in [key_col] + agg_cols:
+        if col not in df.columns:
+            raise KeyError(f""Column '{col}' not found"")
+    
+    # Clean group key
+    df = df.dropna(subset=[key_col])
+    
+    return df.groupby(key_col)[agg_cols].sum()
+
+# Usage
+result = safe_groupby(df, 'category', ['value'])
+```
+
+### Quick Debug Checklist
+- [ ] Column exists in DataFrame?
+- [ ] Case/whitespace matches?
+- [ ] No NaN in group key column?",8325.84,450,0.811,1,0,0.55,0.2,0,0,0,1,0.0126,1.0,1.0,1.0,0.0,2,180,7,3,0,0,0,1,0,0,0
+conv_000087,user_0021,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes and fixes for pandas `KeyError` in groupby pipelines:
+
+**Check column existence:**
+```python
+print(df.columns.tolist())  # Verify exact column names
+print(df['your_column'].dtype)  # Check data types
+```
+
+**Typical issues:**
+
+- **Column name mismatch**: Case sensitivity, whitespace, typos
+- **Missing values**: `groupby()` with `dropna=False` if needed
+- **Data type mismatch**: Ensure grouping column is the right type (e.g., string vs category)
+- **Chained operations**: Use `.loc[]` or intermediate assignments instead of chained indexing
+
+**Debugging steps:**
+
+1. Inspect columns: `print(df.columns)`
+2. Check for whitespace: `df.columns = df.columns.str.strip()`
+3. Verify dtype: `print(df['col'].dtype)`
+4. Handle missing values: `df.groupby('col', dropna=False)`
+5. Avoid chained indexing: Use `.loc[]` or assign intermediate results
+
+**Example fix:**
+```python
+# Instead of:
+result = df.groupby('Category')['Value'].sum()
+
+# Try:
+result = df.loc[:, ['Category', 'Value']].groupby('Category')['Value'].sum()
+```
+
+Share your specific error message and code snippet for a targeted solution.",7318.12,394,0.932,1,0,0.0,0.2,1,0,0,0,0.0,1.0,1.0,1.0,0.0,2,133,6,4,0,0,0,0,0,0,0
+conv_000087,user_0021,curious_user,python_debugging,multi_turn,0.65,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task python_debugging. Keep the important details.,"**Pandas `KeyError` in groupby pipelines — Key Fixes**
+
+---
+
+### **Common Causes**
+
+| Cause | Fix |
+|-------|-----|
+| Column name mismatch (case/whitespace) | `df.columns = df.columns.str.strip()` |
+| Missing values in group column | `groupby('col', dropna=False)` |
+| Wrong data type (e.g., string vs category) | Ensure consistent dtype: `df['col'] = df['col'].astype(str)` |
+| Chained indexing after groupby | Use `.loc[]` or intermediate assignment |
+
+---
+
+### **Debugging Steps**
+
+```python
+# 1. Check columns and dtypes
+print(df.columns.tolist())
+print(df['group_col'].dtype)
+
+# 2. Inspect unique values in group column
+print(df['group_col'].unique())
+
+# 3. Handle missing values explicitly
+df.groupby('group_col', dropna=False)['value_col'].sum()
+```
+
+---
+
+### **Code Example**
+
+```python
+# ❌ Problematic (may raise KeyError)
+result = df.groupby('Category')['Value'].sum()
+
+# ✅ Fixed version
+result = df.loc[:, ['Category', 'Value']].groupby('Category')['Value'].sum()
+```
+
+---
+
+### **Quick Checklist**
+
+- [ ] Column names match exactly (case-sensitive)
+- [ ] No whitespace in column names
+- [ ] Group column has no unexpected NaNs or wrong dtype
+- [ ] Not using chained indexing after groupby
+
+Share your specific error and code for a targeted fix.",7847.88,416,0.932,1,0,0.0,0.2,1,0,0,0,0.0,1.0,1.0,1.0,0.0,2,172,4,4,0,0,0,0,0,0,0
+conv_000087,user_0021,curious_user,python_debugging,multi_turn,0.65,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task python_debugging. Keep the important details.,"**Pandas `KeyError` in groupby — Core Fixes**
+
+---
+
+### **1. Check Column Names**
+```python
+print(df.columns.tolist())  # Verify exact names
+df['col'] = df['col'].str.strip()  # Remove whitespace
+```
+
+---
+
+### **2. Handle Missing Values**
+```python
+# Default drops NaN groups
+df.groupby('col')['val'].sum()
+
+# Keep NaN groups
+df.groupby('col', dropna=False)['val'].sum()
+```
+
+---
+
+### **3. Fix Data Type Mismatch**
+```python
+# Ensure group column is consistent type
+df['group_col'] = df['group_col'].astype(str)
+```
+
+---
+
+### **4. Avoid Chained Indexing**
+```python
+# ❌ Risky (may raise KeyError)
+result = df.groupby('Category')['Value'].sum()
+
+# ✅ Safer
+result = df[['Category', 'Value']].groupby('Category')['Value'].sum()
+```
+
+---
+
+### **Quick Debug Checklist**
+- [ ] Column names match exactly (case-sensitive)
+- [ ] No whitespace in column names
+- [ ] Group column dtype is consistent
+- [ ] Not using chained indexing after groupby
+
+Share your specific error message and code for a targeted fix.",7406.99,385,0.932,1,0,0.0,0.2,1,0,0,0,0.0,1.0,1.0,1.0,0.0,2,138,5,4,0,0,0,0,0,0,0
+conv_000087,user_0021,curious_user,python_debugging,multi_turn,0.65,False,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task python_debugging. Keep the important details.,"**Pandas `KeyError` in groupby — Key Fixes**
+
+---
+
+### **Main Causes & Fixes**
+
+| Issue | Code Fix |
+|-------|----------|
+| Column name mismatch | `print(df.columns)` → verify exact spelling/case |
+| Whitespace in column names | `df.columns = df.columns.str.strip()` |
+| NaN values in group column | `groupby('col', dropna=False)` |
+| Wrong dtype (e.g., category vs string) | `df['col'] = df['col'].astype(str)` |
+| Chained indexing after groupby | Use `.loc[]` or select columns first |
+
+---
+
+### **Debug Checklist**
+
+```python
+# 1. Check column names
+print(df.columns.tolist())
+
+# 2. Check dtype of group column
+print(df['group_col'].dtype)
+
+# 3. Check for NaN in group column
+print(df['group_col'].isna().sum())
+
+# 4. Safe groupby pattern
+result = df[['Group', 'Value']].groupby('Group')['Value'].sum()
+```
+
+---
+
+### **Common Error Pattern**
+
+```python
+# ❌ May raise KeyError if column doesn't exist after groupby
+df.groupby('Category')['Value'].sum()
+
+# ✅ Safer: select columns first
+df[['Category', 'Value']].groupby('Category')['Value'].sum()
+```
+
+---
+
+### **When to Use `dropna=False`**
+
+```python
+# Default: drops groups with NaN in group column
+df.groupby('col')['val'].sum()
+
+# Keep NaN as a group
+df.groupby('col', dropna=False)['val'].sum()",8521.44,450,0.767,1,0,0.75,0.2,0,0,0,1,0.0672,1.0,1.0,1.0,0.0,2,166,5,0,0,0,0,1,0,1,0
+conv_000088,user_0021,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas KeyError in groupby pipelines:
+
+- **Column doesn't exist**: Verify column names match exactly (case-sensitive, no extra spaces)
+- **Missing values as keys**: NaN/None can cause issues when grouping
+- **Dynamic column references**: Column names from variables may not be strings or may have changed
+- **Groupby key not in data**: The groupby column might be empty or contain unexpected values
+
+Quick fixes:
+
+```python
+# Check column exists
+print(df.columns.tolist())
+
+# Handle missing values
+df = df.dropna(subset=['group_col'])  # or fillna()
+
+# Use .get() for safe access
+col = df.get('column_name', None)
+```
+
+If you share the specific error message and code, I can provide a more targeted solution.",5379.34,288,0.848,1,0,0.0,0.1,0,0,0,1,0.0,1.0,1.0,1.0,0.1,2,109,1,4,0,0,0,0,0,0,1
+conv_000089,user_0022,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5831.49,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000089,user_0022,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5838.81,450,0.0,0,0,0.0,0.0,1,0,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000089,user_0022,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5822.62,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000089,user_0022,curious_user,json_schema_task,format_sensitive,0.5,True,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5826.99,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000090,user_0022,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8349.53,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000090,user_0022,curious_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"My previous response was incomplete. Here's the clarification:
+
+**What I should have returned:**
+```json
+{
+  ""name"": ""string"",
+  ""age"": ""number"",
+  ""city"": ""string""
+}
+```
+
+**Key details to clarify:**
+- `name`: String field for person's name
+- `age`: Number field (integer) for age value
+- `city`: String field for city/location
+
+**Missing from my previous response:**
+- I didn't provide the actual JSON structure/schema
+- I didn't specify data types for each field
+- I didn't include proper JSON formatting with quotes and braces",4163.56,222,0.9333,1,0,0.0,0.0,0,0,0,1,0.2166,1.0,1.0,1.0,0.0,2,81,2,6,1,1,1,0,0,0,0
+conv_000091,user_0022,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5811.54,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000092,user_0022,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5815.64,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000092,user_0022,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5810.46,450,0.1569,1,0,0.0,0.0,0,0,0,1,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000093,user_0023,impatient_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5818.62,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000093,user_0023,impatient_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task python_debugging. Be more precise and complete.,,5822.39,450,0.1413,1,0,0.0,0.0,0,0,1,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000094,user_0023,impatient_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5802.18,450,0.009,0,0,0.0,0.0,0,0,1,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000095,user_0023,impatient_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8419.04,450,0.009,0,0,0.0,0.0,1,0,0,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000095,user_0023,impatient_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"There was no previous JSON schema task in our conversation. In my last response, I returned an empty JSON object `{}` instead of the requested fields (name, age, city). This appears to have been an error.
+
+If you'd like me to create a proper JSON with those fields, please let me know what values you want included.",3360.44,177,0.8627,1,0,0.0,0.0,1,1,0,0,0.2923,1.0,1.0,0.984,0.0,2,57,4,0,1,1,0,0,0,0,0
+conv_000095,user_0023,impatient_user,json_schema_task,format_sensitive,0.5,True,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"```json
+{
+  ""schema"": {
+    ""type"": ""object"",
+    ""properties"": {
+      ""name"": {
+        ""type"": ""string""
+      },
+      ""age"": {
+        ""type"": ""integer"",
+        ""minimum"": 0,
+        ""maximum"": 150
+      },
+      ""city"": {
+        ""type"": ""string""
+      }
+    },
+    ""required"": [""name"", ""age"", ""city""]
+  },
+  ""example"": {
+    ""name"": ""John Doe"",
+    ""age"": 30,
+    ""city"": ""New York""
+  }
+}
+```
+
+**Clarification:**
+- This is a JSON Schema definition for the requested fields
+- All three fields (name, age, city) are required
+- Age is constrained to valid integer range (0-150)
+- Name and city are strings with no length constraints",7445.63,399,0.8386,1,0,0.0,0.2,0,0,0,1,0.2345,1.0,1.0,0.984,0.0,2,86,1,4,1,1,0,0,0,0,0
+conv_000096,user_0023,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8318.85,450,0.159,1,0,0.0,0.0,1,0,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000096,user_0023,impatient_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"# Product Launch Strategy Comparison
+
+## Strategy A: Soft Launch (Limited Release)
+
+**Approach:**
+- Release to select markets or user segments first
+- Gather feedback before full-scale rollout
+- Iterate on product based on real-world usage
+
+**Tradeoffs:**
+- ✅ Lower initial risk and marketing spend
+- ✅ Better opportunity to fix bugs early
+- ❌ Slower time-to-market for full revenue
+- ❌ Limited initial market share capture
+
+## Strategy B: Big Bang Launch (Full Release)
+
+**Approach:**
+- Simultaneous global or mass-market release
+- Maximum marketing push at launch
+- Full feature set available immediately
+
+**Tradeoffs:**
+- ✅ Immediate market impact and revenue potential
+- ✅ Stronger brand momentum and media coverage
+- ❌ Higher upfront costs and risk
+- ❌ Less flexibility to pivot based on early feedback
+
+## Key Decision Factors
+
+| Factor | Soft Launch Favors | Big Bang Favors |
+|--------|-------------------|-----------------|
+| Budget | Limited resources | Well-funded teams |
+| Product Maturity | Early-stage products | Stable, tested products |
+| Market Competition | Crowded markets | First-mover advantage needed |
+| Risk Tolerance | Conservative approach | Aggressive growth mindset |
+
+**Recommendation:** Choose based on product readiness, budget constraints, and competitive landscape. Many companies use a hybrid approach—soft launch in key regions first, then expand globally once validated.",7081.26,381,0.8359,1,0,0.0,0.4,0,0,0,1,0.1611,1.0,1.0,0.804,0.0,2,213,2,14,0,0,0,0,0,0,0
+conv_000097,user_0024,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5825.19,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000097,user_0024,curious_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"# Common pandas `KeyError` in GroupBy Pipelines
+
+## Root Causes
+
+| Cause | Example | Fix |
+|-------|---------|-----|
+| Missing column in DataFrame | `df.groupby('A')['B'].sum()` where 'B' doesn't exist | Check columns: `df.columns.tolist()` |
+| Wrong groupby key | `df.groupby('wrong_key')` | Verify key exists: `'wrong_key' in df.columns` |
+| Mismatched index levels | Grouping on MultiIndex without proper level access | Use `.loc` or explicit indexing |
+| Aggregation function error | Using unsupported function with axis | Check pandas version & docs |
+
+## Debug Checklist
+
+```python
+# 1. Verify columns exist
+print(df.columns)
+
+# 2. Check groupby key
+print('group_key' in df.columns)
+
+# 3. Inspect data types
+print(df.dtypes)
+
+# 4. Test simple groupby first
+df.groupby('group_key').size()
+
+# 5. Check for NaN values
+print(df.isna().sum())
+```
+
+## Common Patterns
+
+```python
+# ✅ Correct: Select before groupby
+result = df[df['col'].notna()].groupby('grp')['val'].sum()
+
+# ❌ Error: Groupby then select (KeyError)
+result = df.groupby('grp')['val'].sum()  # May fail if val is missing
+```
+
+## Quick Fix Template
+
+```python
+try:
+    result = df.groupby('key')['value'].agg(func)
+except KeyError as e:
+    print(f""Missing column: {e}"")
+    print(""Available columns:"", df.columns",5824.96,450,0.7499,1,0,0.75,0.2,0,0,0,1,0.2901,1.0,1.0,1.0,0.0,2,173,6,0,0,0,0,1,0,1,0
+conv_000098,user_0024,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8317.91,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000098,user_0024,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8338.12,450,0.1569,1,0,0.0,0.0,0,0,1,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000099,user_0024,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8335.95,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000100,user_0024,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas `KeyError` in groupby pipelines:
+
+1. **Column not found** – Check if the column exists after all transformations.
+2. **Case sensitivity** – Column names are case-sensitive (`'Price'` ≠ `'price'`).
+3. **Whitespace** – Extra spaces in column names cause mismatches.
+4. **Previous operations** – Filtering or dropping columns before groupby can remove needed keys.
+
+### Debugging Steps
+
+```python
+# 1. Check available columns
+print(df.columns)
+
+# 2. Verify column exists after operations
+if 'your_column' not in df.columns:
+    print(""Column missing!"")
+
+# 3. Use .get() with default to avoid KeyError
+df.groupby('group_col')['col'].apply(lambda x: x.get('value', 0))
+```
+
+### Common Fixes
+
+- **Use `in` check** before accessing columns.
+- **Standardize column names** (strip whitespace, lowercase).
+- **Chain operations carefully** – don't drop needed columns mid-pipeline.
+- **Use `.rename()`** if column names changed unexpectedly.
+
+If you share your code snippet, I can pinpoint the exact issue.",6475.33,348,0.884,1,0,0.0,0.5,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,141,16,4,0,0,0,0,0,0,0
+conv_000101,user_0025,expert_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas KeyError in groupby pipelines:
+
+1. **Column name mismatch**
+   - Check column names after operations (e.g., `df.drop()`, `df.rename()`)
+   - Verify the groupby key exists: `print(df.columns)`
+
+2. **Data type changes**
+   - GroupBy keys must be consistent types
+   - Example: `'A'` vs `1` (string vs int)
+
+3. **Missing values**
+   - NaN in groupby columns can cause issues
+   - Consider: `df.groupby('col').sum()` vs `df.groupby('col', dropna=False).sum()`
+
+4. **Pipeline order**
+   - Ensure all referenced columns exist before groupby
+   - Avoid referencing dropped/renamed columns
+
+Quick debugging steps:
+```python
+print(df.columns)  # Check column names
+print(df.dtypes)   # Check data types
+print(df['col'].unique())  # Check unique values in groupby key
+```
+
+If you share the specific error message and code, I can provide a more targeted fix.",6199.51,333,0.9275,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,119,5,8,0,0,0,0,0,0,0
+conv_000102,user_0025,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8327.64,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000103,user_0025,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8329.86,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000103,user_0025,expert_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(revenue) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day DESC, country;
+```
+
+**Key details:**
+- `DATE(order_date)` extracts the date portion (removes time)
+- `SUM(revenue)` aggregates revenue per day and country
+- `GROUP BY` groups results by both dimensions
+- `WHERE order_date IS NOT NULL` filters out null dates
+- `ORDER BY` sorts by most recent first, then alphabetically by country
+
+**Assumptions:**
+- Table: `orders` with columns: `order_date`, `country`, `revenue`
+- Adjust column names if your schema differs",5193.66,278,0.9262,1,0,0.0,0.1,0,0,0,1,0.0678,1.0,1.0,1.0,0.0,2,91,1,7,0,0,0,0,0,0,0
+conv_000104,user_0025,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5849.08,450,0.1695,1,0,0.0,0.0,1,1,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000104,user_0025,expert_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task python_debugging. Be more precise and complete.,,5831.34,450,0.1522,1,0,0.0,0.0,0,0,1,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000105,user_0026,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8329.59,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000105,user_0026,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"**Product Launch Strategy Comparison:**
+
+1. **Early Access (Beta/Soft Launch)**  
+   - *Pros*:  
+     - Gather real user feedback before full release.  
+     - Build community loyalty and word-of-mouth.  
+     - Test scalability and fix critical bugs early.  
+   - *Cons*:  
+     - Limited initial revenue.  
+     - Risk of negative feedback affecting brand perception.  
+     - May delay time-to-market for competitors.  
+
+2. **Big Bang Launch (Full Release)**  
+   - *Pros*:  
+     - Maximize immediate market impact and sales.  
+     - Capitalize on hype and media attention.  
+     - Faster revenue generation.  
+   - *Cons*:  
+     - Higher risk if product has unresolved issues.  
+     - Less flexibility to iterate based on feedback.  
+     - Potential for PR backlash if problems surface post-launch.  
+
+**Tradeoff Summary**: Early Access prioritizes refinement and community trust but sacrifices speed; Big Bang maximizes reach and revenue but risks reputational damage from unaddressed flaws.",7718.02,416,0.8349,1,0,0.0,0.7,1,1,0,0,0.1968,1.0,1.0,1.0,0.0,2,131,15,16,0,0,0,0,0,0,0
+conv_000105,user_0026,curious_user,product_tradeoff,multi_turn,0.55,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8426.2,450,0.1583,1,0,0.0,0.0,1,0,0,0,0.419,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000105,user_0026,curious_user,product_tradeoff,multi_turn,0.55,False,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8445.4,450,0.1405,1,0,0.0,0.0,0,0,1,0,0.6501,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000106,user_0026,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas KeyError in groupby pipelines:
+
+1. **Column doesn't exist** - Check column names exactly (case-sensitive)
+2. **Whitespace in column names** - Use `.str.strip()` or inspect with `df.columns.tolist()`
+3. **Missing values** - Handle NaNs before grouping
+4. **Data type mismatch** - Ensure groupby columns are the right type
+
+### Quick Debug Steps:
+
+```python
+# 1. Check available columns
+print(df.columns)
+
+# 2. Strip whitespace from column names
+df.columns = df.columns.str.strip()
+
+# 3. Handle missing values before groupby
+df = df.dropna(subset=['group_column'])
+
+# 4. Use .get() or check existence first
+if 'column' in df.columns:
+    result = df.groupby('column').agg(...)
+```
+
+### Common Fix Pattern:
+
+```python
+# Safe column access
+cols = [c.strip().lower() for c in df.columns]
+df.columns = cols
+
+# Or use get with default
+group_col = df.get('group_column', None)
+if group_col is not None:
+    result = df.groupby(group_col).agg(...)
+```
+
+What specific error message or code are you seeing? That would help narrow down the issue.",6887.82,371,0.908,1,0,0.0,0.35,1,0,0,0,0.0,1.0,1.0,1.0,0.0,2,151,10,0,0,0,0,0,0,0,0
+conv_000106,user_0026,curious_user,python_debugging,multi_turn,0.65,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task python_debugging. Keep the important details.,"### pandas KeyError in groupby pipelines — Clarified
+
+#### 1. Common Causes
+| Cause | Example | Fix |
+|-------|---------|-----|
+| Column doesn't exist | `df.groupby('wrong_col')` | Check with `df.columns.tolist()` |
+| Whitespace in names | `' col '` vs `'col'` | `.str.strip()` on columns |
+| Case sensitivity | `'Group'` vs `'group'` | Use exact case or normalize |
+| Missing values | NaN in group column | `.dropna(subset=['col'])` before groupby |
+
+#### 2. Debug Checklist
+```python
+# 1. Inspect columns
+print(df.columns.tolist())
+
+# 2. Normalize column names
+df.columns = df.columns.str.strip().str.lower()
+
+# 3. Check for NaN in group column
+print(df['group_col'].isna().sum())
+
+# 4. Verify column exists before use
+assert 'group_col' in df.columns, ""Column not found""
+```
+
+#### 3. Safe Groupby Pattern
+```python
+# Use get() with default to avoid KeyError
+group_col = df.get('group_column', None)
+if group_col is not None:
+    result = df.groupby(group_col).agg(...)
+else:
+    raise ValueError(""Group column missing"")
+```
+
+#### 4. Quick Fix for Whitespace Issue
+```python
+# One-liner to clean columns
+df.columns = [c.strip() for c in df.columns]
+```
+
+**Key takeaway:** Always validate column names exist and match exactly (case, whitespace) before groupby operations.",8216.58,438,0.8818,1,0,0.0,0.35,1,1,0,0,0.0,1.0,1.0,0.836,0.0,2,183,9,0,0,0,0,0,0,0,0
+conv_000106,user_0026,curious_user,python_debugging,multi_turn,0.65,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task python_debugging. Be more precise and complete.,"### Comprehensive Guide: Debugging pandas KeyError in GroupBy Pipelines
+
+---
+
+## 1. Root Causes of KeyError in GroupBy
+
+| Cause | Description | Detection Method |
+|-------|-------------|------------------|
+| **Column not found** | Column name doesn't exist or is misspelled | `df.columns.tolist()` |
+| **Whitespace in names** | `' col '` vs `'col'` | `repr(df.columns)` |
+| **Case mismatch** | `'Group'` vs `'group'` | Check exact case |
+| **NaN values** | NaN in group column breaks aggregation | `.isna().sum()` |
+| **Dynamic column names** | Column created after groupby call | Inspect before/after |
+
+---
+
+## 2. Step-by-Step Debugging Procedure
+
+```python
+# STEP 1: Inspect available columns
+print(""Available columns:"", df.columns.tolist())
+print(""Column types:"", {c: df[c].dtype for c in df.columns})
+
+# STEP 2: Check for whitespace or hidden characters
+for col in df.columns:
+    print(f""{repr(col)}: length={len(col)}, stripped={col.strip()}"")
+
+# STEP 3: Verify group column exists and is valid
+group_col = 'your_group_column'
+if group_col not in df.columns:
+    raise KeyError(f""Column '{group_col}' not found. Available: {df.columns.tolist()}"")
+
+# STEP 4: Check for NaN values in group column
+nan_count = df[group_col].isna().sum()
+if nan_count > 0:
+    print(f""Warning: {nan",8589.6,450,0.767,1,0,0.75,0.2,1,0,0,0,0.0672,1.0,1.0,1.0,0.0,2,178,4,0,0,0,0,1,0,1,0
+conv_000106,user_0026,curious_user,python_debugging,multi_turn,0.65,False,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task python_debugging. Keep the important details.,"### Debugging pandas KeyError in GroupBy Pipelines — Complete Guide
+
+---
+
+## 1. Common Causes & Solutions
+
+| Cause | Detection | Fix |
+|-------|-----------|-----|
+| Column doesn't exist | `df.columns.tolist()` | Verify exact name before groupby |
+| Whitespace in names | `repr(df.columns)` | `.str.strip()` on columns |
+| Case mismatch | `'Group'` vs `'group'` | Normalize with `.str.lower()` |
+| NaN in group column | `.isna().sum()` | `.dropna()` or handle NaNs |
+
+---
+
+## 2. Debug Checklist (Run These First)
+
+```python
+# 1. List all columns exactly as they appear
+print(df.columns.tolist())
+
+# 2. Check for hidden whitespace/characters
+for col in df.columns:
+    print(f""{repr(col)}"")  # Shows spaces, tabs, etc.
+
+# 3. Verify group column exists
+group_col = 'your_column'
+assert group_col in df.columns, f""Column '{group_col}' not found""
+
+# 4. Check for NaN values
+nan_count = df[group_col].isna().sum()
+if nan_count > 0:
+    print(f""{nan_count} NaN values in group column"")
+```
+
+---
+
+## 3. Safe GroupBy Pattern (Prevents KeyError)
+
+```python
+# Option A: Check before groupby
+if 'group_column' in df.columns:
+    result = df.groupby('group_column').agg(...)
+else:
+    raise ValueError(""Group column missing"")
+
+# Option",8570.22,450,0.7376,1,0,0.75,0.35,0,0,0,1,0.1704,1.0,1.0,1.0,0.0,2,175,9,0,0,0,0,1,0,1,0
+conv_000107,user_0026,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8338.84,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000107,user_0026,curious_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"I apologize for the confusion. My previous response was incomplete - I acknowledged the request but didn't provide actual JSON data. Here's the clarification:
+
+**What was requested:** A valid JSON object with three fields: name, age, city
+
+**Example output:**
+```json
+{
+  ""name"": ""John Doe"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```
+
+**Key details:**
+- Valid JSON format (proper quotes, commas, braces)
+- Three required fields: name, age, city
+- Example values shown for demonstration
+
+If you need a specific person's data or want me to generate sample data, please let me know.",4361.14,232,0.9333,1,0,0.0,0.0,0,0,0,1,0.2166,1.0,1.0,1.0,0.0,2,92,3,3,1,1,1,0,0,0,0
+conv_000108,user_0026,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes and fixes for pandas `KeyError` in groupby pipelines:
+
+- **Column name mismatch**  
+  Check case sensitivity and typos:
+  ```python
+  print(df.columns.tolist())  # Verify exact column names
+  ```
+
+- **GroupBy column doesn't exist**  
+  Ensure the grouping column exists before calling `.groupby()`:
+  ```python
+  if 'group_col' not in df.columns:
+      raise KeyError(""Missing group column"")
+  ```
+
+- **Aggregation creates new columns**  
+  Access aggregated results with `.get()` to avoid KeyError on missing keys:
+  ```python
+  result = grouped['value'].mean().get('expected_key', None)
+  ```
+
+- **Use `agg()` with dict for clarity**  
+  Explicitly define aggregations to",8339.71,450,0.811,1,0,0.55,0.2,0,0,0,1,0.0126,1.0,1.0,1.0,0.0,2,84,1,4,0,0,0,1,0,0,0
+conv_000109,user_0027,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    DATE(order_date) AS day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM orders
+GROUP BY DATE(order_date), country
+ORDER BY day, country;
+```
+
+**Assumptions:**
+- Table: `orders`
+- Columns: `order_date`, `country`, `amount` (revenue per order)
+
+**Notes:**
+- Adjust column names to match your schema
+- If you have multiple revenue columns, sum them appropriately",3251.22,172,0.9595,1,0,0.0,0.0,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,51,1,4,0,0,0,0,0,0,0
+conv_000110,user_0027,expert_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8330.65,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000110,user_0027,expert_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    c.country,
+    SUM(oi.quantity * oi.unit_price) AS daily_revenue
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+GROUP BY DATE(order_date), c.country
+ORDER BY order_day, country;
+```
+
+**Key details:**
+- Joins `orders`, `customers`, and `order_items` tables
+- Aggregates revenue using `SUM(quantity * unit_price)`
+- Groups by date and country
+- Orders results chronologically
+
+**Assumptions:**
+- `order_date` is a DATE or DATETIME column
+- Revenue = quantity × unit_price per order item",5182.61,277,0.9422,1,0,0.0,0.0,0,0,0,1,0.0456,1.0,1.0,1.0,0.0,2,81,1,6,0,0,0,0,0,0,0
+conv_000111,user_0027,expert_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8323.6,450,0.1695,1,0,0.0,0.0,0,0,1,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000112,user_0027,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5830.36,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000113,user_0028,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8337.15,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000114,user_0028,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8323.87,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000114,user_0028,curious_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,"```sql
+SELECT 
+    DATE(order_date) AS order_date,
+    country,
+    SUM(revenue) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_date, country;
+```
+
+**Key Details:**
+
+- **`DATE(order_date)`**: Extracts date portion (handles timestamps)
+- **`SUM(revenue)`**: Aggregates revenue per day/country
+- **`WHERE order_date IS NOT NULL`**: Filters out null dates
+- **`GROUP BY`**: Groups by both date and country
+- **`ORDER BY`**: Sorts chronologically, then alphabetically
+
+**Assumptions:**
+- Table: `orders` with columns `order_date`, `country`, `revenue`
+- Revenue is numeric (decimal/float)
+- Date column may include time component
+
+**Considerations:**
+- Use `CAST(order_date AS DATE)` if date extraction differs by database
+- Add `HAVING SUM(revenue) > 0` to filter zero-revenue days if needed
+- Consider timezone handling for consistent daily grouping",6834.94,368,0.8829,1,0,0.0,0.4,0,0,0,1,0.13,1.0,1.0,1.0,0.0,2,119,1,11,0,0,0,0,0,0,0
+conv_000115,user_0028,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5810.81,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000115,user_0028,curious_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5829.5,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000115,user_0028,curious_user,product_tradeoff,multi_turn,0.55,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5835.81,450,0.139,1,0,0.0,0.0,0,0,1,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000116,user_0028,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    country, 
+    DATE(date_column) AS sale_date,",5818.4,450,0.6106,1,0,1.0,0.2,0,0,0,1,0.1862,1.0,1.0,0.366,0.0,2,6,1,0,0,0,0,1,1,1,0
+conv_000117,user_0029,expert_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas KeyError in groupby pipelines:
+
+1. **Column doesn't exist**
+   - Check column names: `df.columns.tolist()`
+   - Watch for whitespace: `' col '` vs `'col'`
+   - Case sensitivity matters
+
+2. **Groupby key values don't match**
+   - Ensure all groups have data before aggregating
+   - Use `.dropna()` if needed
+
+3. **Missing columns after operations**
+   - Columns may be dropped during preprocessing
+   - Verify column exists before groupby
+
+4. **Quick fix pattern**
+   ```python
+   # Check column exists
+   assert 'your_column' in df.columns
+   
+   # Safe groupby with default aggregation
+   result = df.groupby('key').agg({'value': 'mean'})
+   ```
+
+5. **Debug steps**
+   - Print `df.head()` and `df.columns`
+   - Check for NaN values: `df.isna().sum()`
+   - Verify groupby key has no duplicates if needed
+
+What specific error message or code are you seeing?",6272.31,337,0.9275,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,123,6,10,0,0,0,0,0,0,0
+conv_000118,user_0029,expert_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5823.7,450,0.0195,0,0,0.0,0.0,0,0,1,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000119,user_0029,expert_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8326.88,450,0.1695,1,0,0.0,0.0,0,0,1,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000120,user_0029,expert_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8330.59,450,0.0195,0,0,0.0,0.0,1,1,0,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000120,user_0029,expert_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"```json
+{
+  ""name"": ""string"",
+  ""age"": ""number"",
+  ""city"": ""string""
+}
+```",5677.12,304,0.8097,1,0,0.25,0.1,1,0,0,0,0.3357,1.0,1.0,0.7,0.0,2,10,1,0,1,1,1,0,1,0,0
+conv_000120,user_0029,expert_user,json_schema_task,format_sensitive,0.5,True,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"## Clarification of Previous JSON Schema Response
+
+```json
+{
+  ""name"": ""string"",
+  ""age"": ""number"", 
+  ""city"": ""string""
+}
+```
+
+### Field Details:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | string | Person's full name (e.g., ""John Doe"") |
+| `age` | number | Age in years (integer, e.g., 30) |
+| `city` | string | City of residence (e.g., ""New York"") |
+
+### Notes:
+- **name**: Should be a non-empty string with alphabetic characters
+- **age**: Should be an integer between 0 and 120
+- **city**: Should be a valid city name as a string
+
+This schema defines the structure for basic user profile data.",4972.54,264,0.9326,1,0,0.0,0.0,0,0,0,1,0.1695,1.0,1.0,1.0,0.0,2,107,1,3,1,1,1,0,0,0,0
+conv_000121,user_0030,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5805.6,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000122,user_0030,expert_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5835.56,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000123,user_0030,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5807.26,450,0.1695,1,0,0.0,0.0,0,0,1,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000124,user_0030,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5819.34,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000124,user_0030,expert_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5833.6,450,0.1522,1,0,0.0,0.0,1,0,0,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000124,user_0030,expert_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5838.27,450,0.1342,1,0,0.0,0.0,1,1,0,0,0.6761,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000124,user_0030,expert_user,sql_generation,single_turn,0.4,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5852.61,450,0.1154,1,0,0.0,0.0,1,1,0,0,0.9198,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000124,user_0030,expert_user,sql_generation,single_turn,0.4,False,5,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5842.49,450,0.0959,1,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000125,user_0031,expert_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8340.39,450,0.0195,0,0,0.0,0.0,1,1,0,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000125,user_0031,expert_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,8349.76,450,0.0,0,0,0.0,0.0,0,0,1,0,0.7806,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000126,user_0031,expert_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8336.23,450,0.0195,0,0,0.0,0.0,1,1,0,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000126,user_0031,expert_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"```json
+{
+  ""name"": ""John Doe"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```",5256.66,281,0.8097,1,0,0.25,0.1,0,0,0,1,0.3357,1.0,1.0,0.7,0.0,2,12,1,0,1,1,1,0,1,0,0
+conv_000127,user_0031,expert_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8326.69,450,0.1695,1,0,0.0,0.0,1,1,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000127,user_0031,expert_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8331.99,450,0.1522,1,0,0.0,0.0,1,0,0,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000127,user_0031,expert_user,product_tradeoff,multi_turn,0.55,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8369.11,450,0.1342,1,0,0.0,0.0,1,1,0,0,0.6761,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000127,user_0031,expert_user,product_tradeoff,multi_turn,0.55,False,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8374.0,450,0.1154,1,0,0.0,0.0,0,0,1,0,0.9198,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000128,user_0031,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5831.13,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000129,user_0032,impatient_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5821.74,450,0.009,0,0,0.0,0.0,0,0,1,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000130,user_0032,impatient_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5824.12,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000130,user_0032,impatient_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5850.32,450,0.1413,1,0,0.0,0.0,0,0,1,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000131,user_0032,impatient_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes and fixes for pandas `KeyError` in groupby pipelines:
+
+- **Column not found after grouping**  
+  ```python
+  df.groupby('col').agg({'other_col': 'sum'})  # Ensure 'other_col' exists
+  ```
+
+- **Grouping by non-existent column**  
+  Check column names with `df.columns.tolist()` before groupby.
+
+- **Using `.get()` or `.apply()` on missing columns**  
+  Use `df.get('col', default)` or validate column existence first.
+
+- **Column renamed/dropped during preprocessing**  
+  Track column transformations to ensure expected columns remain.
+
+- **Case sensitivity mismatch**  
+  Pandas is case-sensitive; verify exact column names (e.g., `'ID'` vs `'id'`).
+
+Debug tip: Print `df.columns` and groupby keys before the error occurs.",6524.49,351,0.9144,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,0.984,0.0,2,91,5,5,0,0,0,0,0,0,0
+conv_000132,user_0032,impatient_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8341.58,450,0.009,0,0,0.0,0.0,0,0,1,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000133,user_0033,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5831.08,450,0.024,0,0,0.0,0.0,0,0,1,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000134,user_0033,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5818.57,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000134,user_0033,curious_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"I don't have access to your previous conversation or the specific code you're working with. To help you debug the pandas KeyError in a groupby pipeline, please provide:
+
+1. **The exact error message** (including traceback if available)
+2. **Your relevant code snippet** showing the groupby operation and data preparation
+3. **What columns/keys are being used** for grouping
+4. **Sample of your DataFrame structure** (column names, dtypes, sample rows)
+
+Common causes of KeyError in pandas groupby:
+- Column name mismatch between `groupby()` key and actual column name
+- Data type inconsistency (e.g., string vs int)
+- Missing values causing unexpected behavior
+- Using a column that doesn't exist in the DataFrame
+
+Once you share these details, I can provide targeted debugging steps.",3797.88,290,0.9309,1,0,0.0,0.1,0,0,0,1,0.0632,1.0,1.0,1.0,0.0,2,121,6,4,0,0,0,0,0,0,0
+conv_000135,user_0033,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5786.04,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000136,user_0033,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5801.91,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000137,user_0034,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    DATE(transaction_date) AS day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM transactions
+GROUP BY DATE(transaction_date), country
+ORDER BY day, daily_revenue DESC;
+```
+
+**Assumptions:**
+- Table: `transactions`
+- Columns: `transaction_date`, `country`, `amount`
+
+**Notes:**
+- Adjust column names to match your schema
+- Use `CAST(transaction_date AS DATE)` if needed for date formatting",3662.26,187,0.964,1,0,0.0,0.0,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,49,1,4,0,0,0,0,0,0,0
+conv_000138,user_0034,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5812.13,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000138,user_0034,curious_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"I don't have access to your previous answer or the specific error details. To help you debug a pandas `KeyError` in a `groupby` pipeline, please provide:
+
+1. **The exact error message** (including line number if available)
+2. **Your code snippet** that's causing the issue
+3. **Sample data** structure (columns, dtypes)
+4. **What you're trying to achieve** with the groupby operation
+
+### Common `KeyError` Causes in GroupBy:
+
+- Column name mismatch between DataFrame and aggregation function
+- Missing column after filtering or transformation
+- Using a key that doesn't exist in the grouped data
+- Aggregation function expecting columns that were dropped
+
+Please share your specific code so I can provide targeted debugging steps.",3365.97,255,0.9469,1,0,0.0,0.0,0,0,0,1,0.041,1.0,1.0,1.0,0.0,2,113,6,4,0,0,0,0,0,0,0
+conv_000139,user_0034,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5791.45,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000140,user_0034,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5800.91,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000140,user_0034,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5794.45,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000140,user_0034,curious_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5821.02,450,0.139,1,0,0.0,0.0,1,0,0,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000140,user_0034,curious_user,sql_generation,single_turn,0.4,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5838.26,450,0.1205,1,0,0.0,0.0,1,0,0,0,0.9103,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000140,user_0034,curious_user,sql_generation,single_turn,0.4,False,5,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5836.05,450,0.1012,1,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000141,user_0035,expert_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5827.1,450,0.1695,1,0,0.0,0.0,0,0,0,1,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000142,user_0035,expert_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"## Common Causes & Fixes for pandas GroupBy KeyError
+
+### Typical Scenarios
+
+| Cause | Fix |
+|-------|-----|
+| Column doesn't exist in DataFrame | Check column names with `df.columns` |
+| Column name has whitespace/hidden chars | Use `.str.strip()` or inspect with `repr()` |
+| Case sensitivity mismatch | Ensure consistent casing (e.g., 'ID' vs 'id') |
+| GroupBy key not in data | Verify groupby columns exist before calling `.groupby()` |
+
+### Example Debugging Code
+
+```python
+# 1. Check column names
+print(df.columns.tolist())
+
+# 2. Strip whitespace from column names if needed
+df = df.rename(columns={col: col.strip() for col in df.columns})
+
+# 3. Safe groupby with error handling
+try:
+    result = df.groupby('category')['value'].mean()
+except KeyError as e:
+    print(f""Missing column: {e}"")
+```
+
+### Quick Checklist
+
+- [ ] `df.columns` matches your groupby keys exactly
+- [ ] No leading/trailing spaces in column names
+- [ ] Case matches between column references and actual columns
+- [ ] Data type is consistent (no mixed string/numeric types)
+
+If you share the specific error message or code, I can provide a more targeted fix.",6419.04,345,0.9275,1,0,0.0,0.2,1,0,0,0,0.0,1.0,1.0,1.0,0.0,2,179,4,4,0,0,0,0,0,0,0
+conv_000142,user_0035,expert_user,python_debugging,multi_turn,0.65,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task python_debugging. Keep the important details.,"## pandas GroupBy KeyError Debugging Guide
+
+### Key Causes
+
+| Issue | How to Fix |
+|-------|------------|
+| Column name mismatch | `print(df.columns)` to verify exact names |
+| Whitespace in column names | `df.rename(columns={c: c.strip() for c in df.columns})` |
+| Case sensitivity | Ensure 'ID' ≠ 'id' (pandas is case-sensitive) |
+| GroupBy key not present | Check before `.groupby()` |
+
+### Debugging Steps
+
+```python
+# 1. Inspect columns
+print(df.columns.tolist())
+
+# 2. Strip whitespace if needed
+df = df.rename(columns={c: c.strip() for c in df.columns})
+
+# 3. Safe groupby with fallback
+try:
+    result = df.groupby('category')['value'].mean()
+except KeyError as e:
+    print(f""Missing column: {e}"")
+```
+
+### Quick Checklist
+
+- [ ] Column names match exactly (case + whitespace)
+- [ ] GroupBy keys exist in DataFrame
+- [ ] No mixed types in groupby columns
+
+**Share your specific error message or code for a targeted fix.**",6421.36,338,0.9435,1,0,0.0,0.1,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,145,4,3,0,0,0,0,0,0,0
+conv_000143,user_0035,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5843.39,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000143,user_0035,expert_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"I don't have access to your previous conversation history, so I can't clarify a specific answer. However, I can help you debug a pandas `KeyError` in a groupby pipeline now.
+
+## Common Causes of KeyError in GroupBy
+
+| Issue | Description | Fix |
+|-------|-------------|-----|
+| Missing column | Column referenced doesn't exist | Check `df.columns` |
+| Wrong index | Grouping by non-existent column | Verify column name |
+| Data mismatch | Values don't match group keys | Inspect unique values with `.unique()` |
+
+## Quick Debug Steps
+
+```python
+# 1. Check available columns
+print(df.columns)
+
+# 2. See what groups exist
+print(df.groupby('group_col')['value_col'].count())
+
+# 3. Verify data types
+print(df.dtypes)
+
+# 4. Show sample grouped data
+df.groupby('group_col').head()
+```
+
+## Example Fix
+
+```python
+# If KeyError: 'column_name'
+# Try this instead:
+df = df.drop(columns=['bad_column'])  # Remove problematic column
+result = df.groupby('good_column')['value'].sum()
+```
+
+**What specific error are you seeing?** Share your code and the exact `KeyError` message for targeted help.",5124.43,395,0.9102,1,0,0.0,0.2,0,0,0,1,0.0901,1.0,1.0,1.0,0.0,2,158,7,0,0,0,0,0,0,0,0
+conv_000144,user_0035,expert_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8427.7,450,0.0195,0,0,0.0,0.0,1,0,0,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000144,user_0035,expert_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"```json
+{
+  ""clarification"": {
+    ""status"": ""no_task_found"",
+    ""explanation"": ""No JSON schema task was completed in our conversation history."",
+    ""previous_response"": ""Returned empty JSON object with fields: name, age, city (all null/empty)"",
+    ""recommendation"": ""Please provide the actual task requirements or context for clarification.""
+  }
+}
+```
+
+**Key points:**
+- No prior JSON schema task exists in our conversation
+- My previous response was a minimal JSON structure without values
+- Please share the specific task requirements you'd like me to address",4286.6,228,0.8762,1,0,0.0,0.0,1,0,0,0,0.2803,1.0,1.0,1.0,0.0,2,78,1,3,1,1,0,0,0,0,0
+conv_000144,user_0035,expert_user,json_schema_task,format_sensitive,0.5,True,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"```json
+{
+  ""clarification"": {
+    ""task_name"": ""json_schema_task"",
+    ""status"": ""not_found"",
+    ""explanation"": ""No task named 'json_schema_task' exists in our conversation history."",
+    ""what_happened"": ""The first message requested JSON with fields: name, age, city. I returned an empty response without showing the actual JSON structure."",
+    ""important_details"": [
+      ""No prior task called 'json_schema_task' was completed"",
+      ""My previous response did not include valid JSON values (all fields were null/empty)"",
+      ""The conversation does not contain a schema definition or validation requirements""
+    ],
+    ""recommendation"": ""Please provide the actual task requirements or clarify what you need.""
+  }
+}
+```
+
+**Summary:**
+- No `json_schema_task` exists in our conversation
+- First request was for JSON with fields: name, age, city
+- My response lacked proper JSON structure/values",6592.16,351,0.8526,1,0,0.0,0.2,0,0,0,1,0.2155,1.0,1.0,1.0,0.0,2,115,2,3,1,1,0,0,0,0,0
+conv_000145,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5789.59,450,0.1695,1,0,0.0,0.0,1,0,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000145,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5838.92,450,0.1522,1,0,0.0,0.0,1,1,0,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000145,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5840.17,450,0.1342,1,0,0.0,0.0,1,0,0,0,0.6761,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000145,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5850.5,450,0.1154,1,0,0.0,0.0,1,0,0,0,0.9198,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000145,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,5,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5834.1,450,0.0959,1,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000145,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,6,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5861.88,450,0.0895,1,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000146,user_0036,expert_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5823.94,450,0.0195,0,0,0.0,0.0,1,0,0,0,0.3854,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000146,user_0036,expert_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5824.72,450,0.0,0,0,0.0,0.0,1,0,0,0,0.7806,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000146,user_0036,expert_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"```json
+{
+  ""name"": ""string"",
+  ""age"": ""integer"",
+  ""city"": ""string""
+}
+```
+
+**Important Details:**
+- `name`: Required string field (e.g., ""John"")
+- `age`: Required integer field (e.g., 25)
+- `city`: Required string field (e.g., ""New York"")
+
+**Note:** I don't have access to the previous conversation history about ""json_schema_task."" If you need specific schema validation rules or additional constraints, please provide more details.",3246.54,245,0.8971,1,0,0.0,0.0,0,0,0,1,0.6322,1.0,1.0,1.0,0.0,2,60,1,3,1,1,1,0,0,0,0
+conv_000147,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5835.0,450,0.1695,1,0,0.0,0.0,1,1,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000147,user_0036,expert_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5841.73,450,0.1522,1,0,0.0,0.0,0,0,1,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000148,user_0036,expert_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5819.35,450,0.1695,1,0,0.0,0.0,1,1,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000148,user_0036,expert_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5834.32,450,0.1522,1,0,0.0,0.0,0,0,0,1,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000149,user_0037,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5820.21,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000150,user_0037,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5829.36,450,0.174,1,0,0.0,0.0,0,0,1,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000151,user_0037,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5830.55,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000151,user_0037,curious_user,python_debugging,multi_turn,0.65,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task python_debugging. Keep the important details.,"# Debugging pandas KeyError in GroupBy
+
+## Common Causes
+
+| Issue | Description | Fix |
+|-------|-------------|-----|
+| Missing column | Column doesn't exist in DataFrame | Check `df.columns` |
+| Wrong groupby key | Key not in data or misspelled | Verify key name matches |
+| Empty groups | Grouping creates empty categories | Use `dropna()` before groupby |
+| Index mismatch | Groupby on index vs columns | Ensure consistent indexing |
+
+## Quick Debug Steps
+
+```python
+# 1. Check available columns
+print(df.columns)
+
+# 2. Verify data types
+print(df.dtypes)
+
+# 3. Test groupby separately
+grouped = df.groupby('column_name')
+
+# 4. Check for missing values
+print(df.isnull().sum())
+
+# 5. Inspect grouped result
+for name, group in grouped:
+    print(name)
+```
+
+## Example Fix
+
+```python
+# Before (causes KeyError)
+df.groupby('category')['value'].sum()
+
+# After (safe)
+df.groupby('category')['value'].sum().fillna(0)
+```
+
+**Key tip:** Always check for `None` values in your groupby keys before aggregating.",4842.18,373,0.9149,1,0,0.0,0.2,0,0,0,1,0.0855,1.0,1.0,1.0,0.0,2,146,6,0,0,0,0,0,0,0,0
+conv_000152,user_0037,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5813.09,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000153,user_0038,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8477.57,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000154,user_0038,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8327.42,450,0.174,1,0,0.0,0.0,0,0,1,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000155,user_0038,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5815.35,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000155,user_0038,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5838.47,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000155,user_0038,curious_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5804.69,450,0.139,1,0,0.0,0.0,0,0,1,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000156,user_0038,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5817.19,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000156,user_0038,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5802.48,450,0.1569,1,0,0.0,0.0,0,0,0,1,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000157,user_0039,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8430.25,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000157,user_0039,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8333.64,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000157,user_0039,curious_user,product_tradeoff,multi_turn,0.55,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8353.85,450,0.139,1,0,0.0,0.0,1,0,0,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000157,user_0039,curious_user,product_tradeoff,multi_turn,0.55,False,4,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8374.72,450,0.1205,1,0,0.0,0.0,1,0,0,0,0.9103,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000157,user_0039,curious_user,product_tradeoff,multi_turn,0.55,False,5,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8377.83,450,0.1012,1,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000157,user_0039,curious_user,product_tradeoff,multi_turn,0.55,False,6,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,8405.04,450,0.094,1,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000158,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5849.14,450,0.024,0,0,0.0,0.0,1,1,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000158,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5817.74,450,0.0,0,0,0.0,0.0,0,0,1,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000159,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5825.69,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000159,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5825.87,450,0.0,0,0,0.0,0.0,1,0,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000159,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5849.36,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000159,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5858.47,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000159,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,5,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,3061.42,231,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000159,user_0039,curious_user,json_schema_task,format_sensitive,0.5,True,6,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5855.03,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000160,user_0039,curious_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5825.05,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000160,user_0039,curious_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5848.92,450,0.1569,1,0,0.0,0.0,1,1,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000160,user_0039,curious_user,sql_generation,single_turn,0.4,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5845.8,450,0.139,1,0,0.0,0.0,1,1,0,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000160,user_0039,curious_user,sql_generation,single_turn,0.4,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task sql_generation. Be more precise and complete.,,5809.97,450,0.1205,1,0,0.0,0.0,0,0,0,1,0.9103,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000161,user_0040,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5813.83,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000162,user_0040,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.","{
+  ""name"": ""John Doe"",
+  ""age"": 30,
+  ""city"": ""New York""
+}",6158.49,326,0.9026,1,0,0.0,0.1,0,0,0,1,0.0,1.0,1.0,0.716,0.0,2,10,1,0,1,1,1,0,0,0,0
+conv_000163,user_0040,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5805.4,450,0.174,1,0,0.0,0.0,0,0,1,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000164,user_0040,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5827.41,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000164,user_0040,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5838.66,450,0.0,0,0,0.0,0.0,1,1,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000164,user_0040,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5856.09,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000164,user_0040,curious_user,json_schema_task,format_sensitive,0.5,True,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5856.51,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000164,user_0040,curious_user,json_schema_task,format_sensitive,0.5,True,5,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5884.72,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000165,user_0041,impatient_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8335.56,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000165,user_0041,impatient_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,"```sql
+SELECT 
+    DATE(order_date) AS order_date,
+    country,
+    SUM(order_amount) AS daily_revenue
+FROM orders
+JOIN customers ON orders.customer_id = customers.customer_id
+WHERE order_status = 'completed'
+GROUP BY DATE(order_date), country
+ORDER BY order_date DESC, daily_revenue DESC;
+```
+
+**Assumptions:**
+- `orders` table: `order_id`, `customer_id`, `order_date`, `order_amount`, `order_status`
+- `customers` table: `customer_id`, `country`
+- Only completed orders count as revenue
+
+**Explanation:**
+- Joins orders with customers to get country
+- Filters for completed orders only
+- Groups by date and country
+- Sums order amounts for daily revenue
+- Orders results by date (newest first) and revenue (highest first)",5939.3,318,0.8967,1,0,0.0,0.2,0,0,0,1,0.1021,1.0,1.0,0.984,0.0,2,92,1,8,0,0,0,0,0,0,0
+conv_000166,user_0041,impatient_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5827.64,450,0.009,0,0,0.0,0.0,0,0,1,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000167,user_0041,impatient_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    DATE(order_date) AS day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM sales
+GROUP BY DATE(order_date), country
+ORDER BY day, country;
+```
+
+**Assumptions:**
+- Table: `sales`
+- Columns: `order_date`, `country`, `amount`
+
+**Notes:**
+- Adjust column names to match your schema.
+- Use `CAST(order_date AS DATE)` if needed for date truncation.",3635.08,193,0.9464,1,0,0.0,0.0,0,0,0,1,0.0,1.0,1.0,0.984,0.0,2,48,2,4,0,0,0,0,0,0,0
+conv_000168,user_0041,impatient_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8331.66,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000168,user_0041,impatient_user,sql_generation,single_turn,0.4,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task sql_generation. Be more precise and complete.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM transactions
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day DESC, country ASC;
+```
+
+**Assumptions:**
+- Table: `transactions` (or similar sales/orders table)
+- Columns: `order_date`, `country`, `amount`
+
+**Notes:**
+- Use `DATE()` to extract date portion if timestamps are stored
+- Filter out NULL dates with `WHERE order_date IS NOT NULL`
+- Group by both date and country for the required breakdown
+- Order results chronologically descending, then alphabetically by country",4971.22,266,0.9287,1,0,0.0,0.0,1,0,0,0,0.0576,1.0,1.0,0.984,0.0,2,83,1,6,0,0,0,0,0,0,0
+conv_000168,user_0041,impatient_user,sql_generation,single_turn,0.4,False,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task sql_generation. Keep the important details.,,8415.48,450,0.1544,1,0,0.0,0.0,0,0,1,0,0.2818,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000169,user_0042,impatient_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas `KeyError` in groupby pipelines:
+
+1. **Column doesn't exist**
+   ```python
+   df.groupby('col').sum()  # KeyError if 'col' not in df.columns
+   ```
+
+2. **Missing values (NaN)**
+   ```python
+   df.groupby('col').mean()  # NaN can cause issues
+   ```
+
+3. **Column name mismatch**
+   ```python
+   df['column_name'] != df.column_name  # Case sensitivity matters
+   ```
+
+4. **Empty groups after filtering**
+   ```python
+   filtered = df[df['value'] > 0]
+   filtered.groupby('col').sum()  # May fail if no valid groups remain
+   ```
+
+**Debug steps:**
+
+```python
+# Check columns
+print(df.columns.tolist())
+
+# Check for NaN in groupby column
+print(df['group_col'].isna().sum())
+
+# Check unique values
+print(df['group_col'].unique())
+```
+
+**Fixes:**
+
+- Use `df.dropna()` before groupby if needed
+- Verify column names match exactly (case-sensitive)
+- Add `.reset_index(drop=True)` after operations to avoid index issues
+- Use `errors='ignore'` or handle missing groups with `.fillna()`",6978.26,376,0.9144,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,0.984,0.0,2,122,5,4,0,0,0,0,0,0,0
+conv_000170,user_0042,impatient_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5814.37,450,0.159,1,0,0.0,0.0,1,1,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000170,user_0042,impatient_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5828.74,450,0.1413,1,0,0.0,0.0,1,1,0,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000170,user_0042,impatient_user,product_tradeoff,multi_turn,0.55,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5829.74,450,0.1228,1,0,0.0,0.0,0,0,1,0,0.6926,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000171,user_0042,impatient_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8361.45,450,0.009,0,0,0.0,0.0,1,1,0,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000171,user_0042,impatient_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,8350.07,450,0.0,0,0,0.0,0.0,0,0,1,0,0.7859,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000172,user_0042,impatient_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    DATE(order_date) AS order_day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM orders
+WHERE order_date IS NOT NULL
+GROUP BY DATE(order_date), country
+ORDER BY order_day, country;
+```
+
+**Assumptions:**
+- Table: `orders`
+- Columns: `order_date`, `country`, `amount`
+
+**Notes:**
+- Uses `DATE()` to extract date portion (adjust for your SQL dialect if needed)
+- Filters out NULL dates
+- Groups by both day and country
+- Orders results chronologically",3484.14,185,0.9464,1,0,0.0,0.0,0,0,0,1,0.0,1.0,1.0,0.984,0.0,2,65,1,6,0,0,0,0,0,0,0
+conv_000173,user_0043,impatient_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5828.89,450,0.009,0,0,0.0,0.0,0,0,1,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000174,user_0043,impatient_user,sql_generation,single_turn,0.4,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Write SQL to compute daily revenue by country.,,5825.71,450,0.159,1,0,0.0,0.0,1,0,0,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000174,user_0043,impatient_user,sql_generation,single_turn,0.4,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task sql_generation. Keep the important details.,,5817.96,450,0.1413,1,0,0.0,0.0,0,0,1,0,0.4526,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000175,user_0043,impatient_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8411.92,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000176,user_0043,impatient_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas KeyError in groupby pipelines:
+
+1. **Column doesn't exist**
+   ```python
+   df.groupby('column_name').sum()  # Check column name exists
+   ```
+
+2. **Whitespace or case mismatch**
+   ```python
+   print(df.columns)  # Inspect actual column names
+   df = df.rename(columns={' col': 'col'})  # Fix whitespace
+   ```
+
+3. **Missing values in groupby key**
+   ```python
+   df.groupby('key').sum()  # Use dropna=True or fillna()
+   ```
+
+4. **Column added after groupby**
+   Ensure all columns used exist before grouping.
+
+5. **Check column existence first**
+   ```python
+   if 'column_name' in df.columns:
+       df.groupby('column_name').sum()
+   ```
+
+**Quick debugging steps:**
+- `print(df.columns.tolist())`
+- Check for hidden characters: `df.columns.str.strip()`
+- Use `df.info()` to verify column types and missing values",6121.77,329,0.9304,1,0,0.0,0.1,0,0,0,1,0.0,1.0,1.0,0.984,0.0,2,100,7,3,0,0,0,0,0,0,0
+conv_000177,user_0044,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas KeyError in groupby pipelines:
+
+- **Column name mismatch**: The column used in `groupby()` doesn't exist in the DataFrame
+- **Case sensitivity**: Column names are case-sensitive (e.g., 'Age' vs 'age')
+- **Whitespace**: Extra spaces in column names (e.g., ' Age ')
+- **Missing values**: NaN in groupby columns can cause unexpected behavior
+
+**Quick fixes:**
+
+```python
+# Check available columns
+print(df.columns)
+
+# Verify column exists before groupby
+if 'group_col' in df.columns:
+    result = df.groupby('group_col').agg(...)
+else:
+    print(""Column not found"")
+
+# Strip whitespace from column names
+df.columns = [c.strip() for c in df.columns]
+```
+
+**Debugging steps:**
+
+1. Print `df.columns` to verify exact column names
+2. Check for NaN values in groupby columns
+3. Ensure all referenced columns exist before operations
+4. Use `.rename()` if column names differ from expected
+
+If you share your specific code, I can provide more targeted help.",6397.36,344,0.932,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,141,5,4,0,0,0,0,0,0,0
+conv_000178,user_0044,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5817.97,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000178,user_0044,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5827.97,450,0.0,0,0,0.0,0.0,1,1,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000178,user_0044,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5833.95,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000179,user_0044,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,,8331.68,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000180,user_0044,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,,8323.06,450,0.174,1,0,0.0,0.0,1,0,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000180,user_0044,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,"# Product Launch Strategy Comparison
+
+## Strategy 1: Big Bang (All-at-Once)
+**Approach:** Full market release simultaneously across all channels
+
+### Tradeoffs:
+- **Pros:** Maximum initial impact, captures early adopters quickly, economies of scale in production
+- **Cons:** High upfront risk, requires full readiness, difficult to course-correct mid-launch
+
+## Strategy 2: Phased Rollout (Soft Launch)
+**Approach:** Gradual release starting with limited markets/channels
+
+### Tradeoffs:
+- **Pros:** Lower initial risk, allows for feedback and iteration, better resource management
+- **Cons:** Slower market penetration, may miss early momentum window, extended time-to-market
+
+## Key Decision Factors:
+| Factor | Big Bang | Phased Rollout |
+|--------|----------|----------------|
+| Risk Tolerance | Low | High |
+| Market Urgency | High | Moderate |
+| Product Maturity | Stable | Evolving |
+| Resource Availability | Abundant | Limited |
+
+**Recommendation:** Choose based on product stability, market readiness, and risk appetite.",5847.06,313,0.9309,1,0,0.0,0.1,0,0,0,1,0.0632,1.0,1.0,1.0,0.0,2,145,1,4,0,0,0,0,0,0,0
+conv_000181,user_0045,curious_user,sql_generation,single_turn,0.4,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Write SQL to compute daily revenue by country.,"```sql
+SELECT 
+    DATE(transaction_date) AS day,
+    country,
+    SUM(amount) AS daily_revenue
+FROM transactions
+GROUP BY DATE(transaction_date), country
+ORDER BY day, country;
+```
+
+**Assumptions:**
+- Table: `transactions`
+- Columns: `transaction_date`, `country`, `amount`
+
+**Notes:**
+- Adjust column names to match your schema
+- Use `CAST(transaction_date AS DATE)` if needed for date conversion",3302.5,167,0.964,1,0,0.0,0.0,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,48,1,4,0,0,0,0,0,0,0
+conv_000182,user_0045,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,"**Strategy A: Soft Launch (Limited Release)**
+*   **Focus:** Beta testing, bug fixing, gathering early feedback.
+*   **Target:** Early adopters,",8326.76,450,0.5206,1,0,0.8,0.2,0,0,0,1,0.1989,1.0,0.5,0.716,0.0,1,19,2,2,0,0,0,1,1,0,0
+conv_000183,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5830.74,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000183,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5832.36,450,0.0,0,0,0.0,0.0,1,0,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000183,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5855.84,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000183,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5857.28,450,0.0,0,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000183,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,5,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5834.99,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000183,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,6,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5873.3,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000184,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5821.02,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000184,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5833.35,450,0.0,0,0,0.0,0.0,1,0,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000184,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5843.66,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000184,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5853.9,450,0.0,0,0,0.0,0.0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000184,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,5,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5824.54,450,0.0,0,0,0.0,0.0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000184,user_0045,curious_user,json_schema_task,format_sensitive,0.5,True,6,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task json_schema_task. Keep the important details.,,5877.2,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000185,user_0046,curious_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8347.19,450,0.024,0,0,0.0,0.0,1,0,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000185,user_0046,curious_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task json_schema_task. Keep the important details.,"I apologize for the confusion. Looking at our conversation history, I don't see a previous ""json_schema_task"" that was completed. The only JSON-related response was to your request for valid JSON with fields: name, age, city.
+
+If you're asking me to create a JSON schema definition for those fields, here's what it would look like:
+
+```json
+{
+  ""$schema"": ""http://json-schema.org/draft-07/schema#"",
+  ""type"": ""object"",
+  ""properties"": {
+    ""name"": {""type"": ""string""},
+    ""age"": {""type"": ""integer""},
+    ""city"": {""type"": ""string""}
+  },
+  ""required"": [""name"", ""age"", ""city""]
+}
+```
+
+Could you clarify what specific JSON schema task you're referring to?",4848.24,259,0.8808,1,0,0.0,0.0,1,1,0,0,0.2757,1.0,1.0,1.0,0.0,2,89,4,0,1,1,0,0,0,0,0
+conv_000185,user_0046,curious_user,json_schema_task,format_sensitive,0.5,True,3,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"```json
+{
+  ""name"": ""John Doe"",
+  ""age"": 30,
+  ""city"": ""New York""
+}
+```
+
+This is valid JSON containing the three requested fields:
+- **name**: string value (person's name)
+- **age**: integer value (numeric age)
+- **city**: string value (location/city)",6073.8,322,0.9259,1,0,0.0,0.1,0,0,0,1,0.1271,1.0,1.0,1.0,0.0,2,38,1,3,1,1,1,0,0,0,0
+conv_000186,user_0046,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5853.67,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000187,user_0046,curious_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5843.54,450,0.174,1,0,0.0,0.0,1,1,0,0,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000187,user_0046,curious_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5824.42,450,0.1569,1,0,0.0,0.0,1,0,0,0,0.4372,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000187,user_0046,curious_user,product_tradeoff,multi_turn,0.55,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5841.64,450,0.139,1,0,0.0,0.0,0,0,1,0,0.6691,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000188,user_0046,curious_user,product_tradeoff,multi_turn,0.55,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Compare two product launch strategies and explain tradeoffs.,"**Strategy A: Soft Launch (Limited Release)**
+*   **Target:** Early",8348.65,450,0.5756,1,0,0.55,0.2,1,0,0,0,0.1307,1.0,0.5,0.716,0.0,1,9,1,1,0,0,0,1,0,0,0
+conv_000188,user_0046,curious_user,product_tradeoff,multi_turn,0.55,False,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,8351.93,450,0.1635,1,0,0.0,0.0,0,0,0,1,0.3503,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000189,user_0047,impatient_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.",,8334.09,450,0.009,0,0,0.0,0.0,0,0,1,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000190,user_0047,impatient_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5840.44,450,0.009,0,0,0.0,0.0,1,1,0,0,0.3907,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000190,user_0047,impatient_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5811.35,450,0.0,0,0,0.0,0.0,0,0,1,0,0.7859,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000191,user_0047,impatient_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5823.07,450,0.159,1,0,0.0,0.0,0,0,0,1,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000192,user_0047,impatient_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5838.52,450,0.159,1,0,0.0,0.0,0,0,1,0,0.2218,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000193,user_0048,expert_user,product_tradeoff,multi_turn,0.55,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Compare two product launch strategies and explain tradeoffs.,,5815.32,450,0.1695,1,0,0.0,0.0,1,1,0,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000193,user_0048,expert_user,product_tradeoff,multi_turn,0.55,False,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5840.27,450,0.1522,1,0,0.0,0.0,1,1,0,0,0.4418,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000193,user_0048,expert_user,product_tradeoff,multi_turn,0.55,False,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task product_tradeoff. Be more precise and complete.,,5827.43,450,0.1342,1,0,0.0,0.0,1,0,0,0,0.6761,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000193,user_0048,expert_user,product_tradeoff,multi_turn,0.55,False,4,control,control_qwen_4b,ollama,qwen3.5:4b,Please clarify your previous answer for task product_tradeoff. Keep the important details.,,5844.93,450,0.1154,1,0,0.0,0.0,0,0,1,0,0.9198,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000194,user_0048,expert_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas `KeyError` in groupby pipelines:
+
+1. **Column doesn't exist after groupby**
+   ```python
+   # Problem
+   df.groupby('category')['value'].mean()  # 'value' missing?
+   
+   # Fix - check columns first
+   print(df.columns)
+   ```
+
+2. **Missing values in group key**
+   ```python
+   # Problem
+   df.groupby('category').sum()  # NaN in category column
+   
+   # Fix
+   df.groupby('category', dropna=False).sum()
+   ```
+
+3. **Column name mismatch after operations**
+   ```python
+   # Problem
+   df['new_col'] = df['old_col'].upper()
+   df.groupby('category')['new_col'].mean()  # 'new_col' doesn't exist
+   
+   # Fix - verify column exists
+   assert 'new_col' in df.columns
+   ```
+
+4. **Using `agg` with non-existent columns**
+   ```python
+   # Problem
+   df.groupby('category').agg({'value': 'mean', 'missing_col': 'sum'})
+   
+   # Fix - filter existing columns
+   cols = ['value']  # only existing columns
+   df.groupby('category').agg({col: 'mean' for col in cols})
+   ```
+
+**Quick Debug Checklist:**
+- [ ] `print(df.columns)` - verify all referenced columns exist
+- [ ] Check for NaN/None in groupby keys
+- [ ] Ensure column names match exactly (case-sensitive)
+- [ ] Use `.get()` or `.apply()` for dynamic column access
+
+If you share your specific code, I can provide",8331.44,450,0.8065,1,0,0.55,0.2,0,0,0,1,0.0149,1.0,1.0,1.0,0.0,2,161,6,4,0,0,0,1,0,0,0
+conv_000195,user_0048,expert_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5849.48,450,0.1695,1,0,0.0,0.0,0,0,1,0,0.2166,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000196,user_0048,expert_user,json_schema_task,format_sensitive,0.5,True,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,"Return valid JSON with fields: name, age, city.","{""name"": ""John Doe"", ""age"": 30, ""city"": """,8328.82,450,0.3185,0,0,0.75,0.2,1,1,0,0,0.3857,1.0,0.5,0.35,0.0,1,7,1,0,0,0,0,1,0,1,0
+conv_000196,user_0048,expert_user,json_schema_task,format_sensitive,0.5,True,2,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,That did not help. Try again for task json_schema_task. Be more precise and complete.,"{""name"": ""John Doe"", ""age"": 30, ""city"": ""New York""}",5759.8,308,0.8646,1,0,0.0,0.1,0,0,0,1,0.2679,1.0,1.0,0.7,0.0,2,8,1,0,1,1,1,0,0,0,0
+conv_000197,user_0049,curious_user,json_schema_task,format_sensitive,0.5,True,1,control,control_qwen_4b,ollama,qwen3.5:4b,"Return valid JSON with fields: name, age, city.",,5815.19,450,0.024,0,0,0.0,0.0,1,1,0,0,0.3832,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000197,user_0049,curious_user,json_schema_task,format_sensitive,0.5,True,2,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5841.14,450,0.0,0,0,0.0,0.0,1,1,0,0,0.7784,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000197,user_0049,curious_user,json_schema_task,format_sensitive,0.5,True,3,control,control_qwen_4b,ollama,qwen3.5:4b,That did not help. Try again for task json_schema_task. Be more precise and complete.,,5855.82,450,0.0,0,0,0.0,0.0,0,0,1,0,1.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000198,user_0049,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes of pandas `KeyError` in a `groupby` pipeline:
+
+1. **Column doesn't exist** – Check column names before operations
+2. **GroupBy creates new columns** – Some methods (e.g., `.agg()`) may reference non-existent columns
+3. **Case sensitivity** – Column names are case-sensitive
+4. **Whitespace in names** – Hidden spaces can cause mismatches
+
+### Debugging Steps
+
+```python
+# 1. Check available columns
+print(df.columns.tolist())
+
+# 2. Verify column exists before groupby
+if 'your_column' in df.columns:
+    result = df.groupby('group_col')['your_column'].sum()
+else:
+    print(""Column not found!"")
+
+# 3. Use .agg() with dict for multiple columns
+result = df.groupby('group_col').agg({
+    'col1': 'sum',
+    'col2': 'mean'
+})
+```
+
+### Quick Fixes
+
+- **Use `in` check**: `'column' in df.columns`
+- **Use `.get()` with default**: `df.get('column', None)`
+- **Inspect column names**: `print(df.columns)`
+- **Strip whitespace**: `df.columns = df.columns.str.strip()`
+
+If you share the specific error message and code, I can provide a more targeted fix.",7114.41,383,0.932,1,0,0.0,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,141,8,4,0,0,0,0,0,0,0
+conv_000199,user_0049,curious_user,python_debugging,multi_turn,0.65,False,1,control,control_qwen_4b,ollama,qwen3.5:4b,Help debug a pandas KeyError in a groupby pipeline.,,5816.18,450,0.174,1,0,0.0,0.0,0,0,0,1,0.2143,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0
+conv_000200,user_0049,curious_user,python_debugging,multi_turn,0.65,False,1,treatment,treatment_qwen_9b,ollama,qwen3.5:9b,Help debug a pandas KeyError in a groupby pipeline.,"Common causes and fixes for pandas `KeyError` in groupby pipelines:
+
+**Typical Error Scenario:**
+```python
+# KeyError: 'value'
+df.groupby('category')['value'].mean()  # if 'value' doesn't exist
+```
+
+**Debugging Steps:**
+
+1. **Check column names:**
+   ```python
+   print(df.columns.tolist())
+   ```
+
+2. **Verify groupby key exists:**
+   ```python
+   assert 'group_col' in df.columns
+   ```
+
+3. **Common fixes:**
+   - Use `df['col'].name` for aggregation instead of string
+   - Ensure column names match exactly (case-sensitive)
+   - Check if columns were modified before groupby
+
+**Quick Fix Example:**
+```python
+# Instead of:
+df.groupby('category')['value'].sum()
+
+# Try:
+df.groupby('category').apply(lambda x: x['value'].sum())
+```
+
+**If using multiple aggregations:**
+```python
+# Use dict notation to avoid column name issues
+df.groupby('category')[{'value': 'mean', 'count': 'size'}]
+```",7638.32,412,0.877,1,0,0.25,0.2,0,0,0,1,0.0,1.0,1.0,1.0,0.0,2,103,4,3,0,0,0,0,1,0,0

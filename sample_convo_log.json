@@ -1,0 +1,16 @@
+{
+ "conversation_id": "conv_00421",
+ "user_id": "user_21",
+ "persona": "impatient_user",
+ "task_id": "sql_generation",
+ "turn": 1,
+ "arm": "treatment",
+ "model": "qwen2.5-20b",
+ "user_message": "Write SQL to compute revenue by country",
+ "assistant_response": "...",
+ "response_tokens": 110,
+ "latency_ms": 1420,
+ "followup": true,
+ "retry": false,
+ "abandon": false
+}

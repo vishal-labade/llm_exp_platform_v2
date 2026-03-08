@@ -1,0 +1,42 @@
+experiment_name: generic_vs_concise
+seed: 42
+simulation:
+  num_users: 50
+  conversations_per_user: 4
+  max_turns: 6
+models:
+  control:
+    adapter: ollama
+    name: control_qwen_9b_generic
+    model_name: qwen3.5:9b
+    system_prompt: You are a helpful assistant.
+    temperature: 0.2
+    top_p: 0.9
+    max_tokens: 450
+    timeout_s: 120
+    latency_mean_ms: 900
+    latency_std_ms: 120
+    quality_bias: 0.0
+  treatment:
+    adapter: ollama
+    name: treatment_qwen_9b_concise
+    model_name: qwen3.5:9b
+    system_prompt: You are a helpful assistant. Be concise and direct. Keep answers
+      short unless code or JSON is required.
+    temperature: 0.2
+    top_p: 0.9
+    max_tokens: 450
+    timeout_s: 120
+    latency_mean_ms: 980
+    latency_std_ms: 140
+    quality_bias: 0.2
+metrics:
+  primary: rqi
+  secondary:
+  - resolution_rate
+  - abandon_rate
+  - retry_rate
+  - avg_turns
+output:
+  log_dir: /home/vishal/codebase/projects/llm_exp_platform_v2/results/suites/prompt_strategy_suite/generic_vs_concise/logs/conversations
+  results_dir: /home/vishal/codebase/projects/llm_exp_platform_v2/results/suites/prompt_strategy_suite/generic_vs_concise/results
